@@ -78,17 +78,45 @@
     }
   }
 
+  function getChoiceIdsForQuestion(q) {
+    if (Array.isArray(q.choiceIds) && q.choiceIds.length === q.choices.length) {
+      return q.choiceIds;
+    }
+    return q.choices.map((_, idx) => q.id + '-c' + idx);
+  }
+
   function shuffleChoicesForQuestion(q) {
+    const cIds = getChoiceIdsForQuestion(q);
     const indexed = q.choices.map((text, idx) => ({
       text: text,
+      cid: cIds[idx],
       isCorrect: idx === q.correctIndex,
     }));
     const shuffled = shuffleArray(indexed);
     const newCorrectIndex = shuffled.findIndex((item) => item.isCorrect);
     return Object.assign({}, q, {
       choices: shuffled.map((item) => item.text),
+      choiceIds: shuffled.map((item) => item.cid),
       correctIndex: newCorrectIndex,
     });
+  }
+
+  // 1回の学習・1回の模擬試験で同じ選択肢ID（choiceIds）が重複しないように抽出
+  function selectNonOverlappingQuestions(candidates, targetCount, usedChoiceIds) {
+    const usedCids = usedChoiceIds || new Set();
+    const selected = [];
+    const shuffled = shuffleArray(candidates);
+
+    for (let i = 0; i < shuffled.length && selected.length < targetCount; i++) {
+      const q = shuffled[i];
+      const cIds = getChoiceIdsForQuestion(q);
+      const hasOverlap = cIds.some((cid) => usedCids.has(cid));
+      if (!hasOverlap) {
+        selected.push(q);
+        cIds.forEach((cid) => usedCids.add(cid));
+      }
+    }
+    return selected;
   }
 
   // ---- Start Quiz Sessions ----
@@ -99,8 +127,8 @@
       if (state.studySource !== 'all' && q.sourceType !== state.studySource) return false;
       return true;
     });
-    // すきま時間学習のため、常にランダムに5問抽出し、選択肢の順番も毎回シャッフル
-    const pool = shuffleArray(filtered).slice(0, 5).map(shuffleChoicesForQuestion);
+    // すきま時間学習：選択肢ID重複なしでランダムに5問抽出し、選択肢順もシャッフル
+    const pool = selectNonOverlappingQuestions(filtered, 5).map(shuffleChoicesForQuestion);
     const title =
       categoryId === 'all'
         ? '学習モード：全分野（ランダム5問）'
@@ -125,7 +153,7 @@
   }
 
   function startWeaknessMode() {
-    const pool = shuffleArray(getWeakQuestions()).slice(0, 5).map(shuffleChoicesForQuestion);
+    const pool = selectNonOverlappingQuestions(getWeakQuestions(), 5).map(shuffleChoicesForQuestion);
     state.quiz = {
       mode: 'weakness',
       categoryId: 'weakness',
@@ -145,28 +173,33 @@
   }
 
   function startMockExamMode() {
-    // 実際の測量士午前試験と同じ「28問」をランダム出題（選択肢もシャッフル）
+    // 実際の測量士午前試験と同じ「28問」を、選択肢ID重複なしでランダム出題
     const all = getAllQuestions();
     const targetCount = Math.min(28, all.length);
     const picked = [];
-    const usedIds = new Set();
+    const usedQIds = new Set();
+    const usedChoiceIds = new Set();
 
-    // まず各分野から均等に4問ずつ（計24問）抽出
+    // まず各分野から選択肢重複なしで均等に4問ずつ（計24問）抽出
     CATEGORIES.forEach((cat) => {
-      const catPool = shuffleArray(all.filter((q) => q.category === cat.id));
-      catPool.slice(0, 4).forEach((q) => {
-        if (picked.length < targetCount && !usedIds.has(q.id)) {
+      const catCandidates = all.filter((q) => q.category === cat.id);
+      const chosen = selectNonOverlappingQuestions(catCandidates, 4, usedChoiceIds);
+      chosen.forEach((q) => {
+        if (picked.length < targetCount && !usedQIds.has(q.id)) {
           picked.push(q);
-          usedIds.add(q.id);
+          usedQIds.add(q.id);
         }
       });
     });
 
-    // 残りを全問題からランダムに補充して28問にする
-    const remaining = shuffleArray(all.filter((q) => !usedIds.has(q.id)));
-    while (picked.length < targetCount && remaining.length > 0) {
-      picked.push(remaining.shift());
-    }
+    // 残りを全問題から選択肢重複なしで補充して28問にする
+    const remainingPool = all.filter((q) => !usedQIds.has(q.id));
+    const extra = selectNonOverlappingQuestions(
+      remainingPool,
+      targetCount - picked.length,
+      usedChoiceIds
+    );
+    extra.forEach((q) => picked.push(q));
 
     state.quiz = {
       mode: 'mock',

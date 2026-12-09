@@ -1,6 +1,8 @@
 (function () {
   const { CATEGORIES, CATEGORY_MAP, EXAM_OVERVIEW, FORMULA_CARDS, INITIAL_QUESTIONS } =
     window.EXAM_DATA;
+  const PAST_EXAM_QUESTIONS = window.PAST_EXAM_QUESTIONS || [];
+  const PAST_EXAM_YEARS = window.PAST_EXAM_YEARS || [];
   const Storage = window.ExamStorage;
 
   const state = {
@@ -46,7 +48,7 @@
   }
 
   function getAllQuestions() {
-    return INITIAL_QUESTIONS.concat(state.store.customQuestions || []);
+    return INITIAL_QUESTIONS.concat(PAST_EXAM_QUESTIONS, state.store.customQuestions || []);
   }
 
   function getWeakQuestions() {
@@ -219,6 +221,51 @@
     render();
   }
 
+  function startPastExamYear(yearCode, asMock) {
+    const qs = PAST_EXAM_QUESTIONS
+      .filter((q) => q.yearCode === yearCode)
+      .slice()
+      .sort((a, b) => (a.qNum || 0) - (b.qNum || 0));
+    const yrMeta = PAST_EXAM_YEARS.find((y) => y.code === yearCode);
+    const label = yrMeta ? yrMeta.label : yearCode;
+    state.quiz = {
+      mode: asMock ? 'mock' : 'study',
+      categoryId: 'past_' + yearCode,
+      title: '過去問（' + label + '・' + (asMock ? '試験形式' : '順番に即時解説') + '）',
+      questions: qs,
+      index: 0,
+      selected: null,
+      submitted: false,
+      results: [],
+      mockAnswers: {},
+      completed: false,
+      expandedReviewIds: {},
+      startTs: Date.now(),
+      qStartTs: Date.now(),
+    };
+    render();
+  }
+
+  function startPastExamRandom5() {
+    const pool = selectNonOverlappingQuestions(PAST_EXAM_QUESTIONS, 5).map(shuffleChoicesForQuestion);
+    state.quiz = {
+      mode: 'study',
+      categoryId: 'past_random5',
+      title: '過去問（全年度からランダム5問）',
+      questions: pool,
+      index: 0,
+      selected: null,
+      submitted: false,
+      results: [],
+      mockAnswers: {},
+      completed: false,
+      expandedReviewIds: {},
+      startTs: Date.now(),
+      qStartTs: Date.now(),
+    };
+    render();
+  }
+
   // ---- SVG Chart Builder ----
   function renderDailyTrendSvg(dailyStats) {
     const width = 680;
@@ -331,7 +378,8 @@
       : '<nav class="main-nav">' +
         '<button type="button" class="nav-btn ' + (state.activeTab === 'dashboard' ? 'active' : '') + '" data-nav="dashboard">成長・変化</button>' +
         '<button type="button" class="nav-btn ' + (state.activeTab === 'study' ? 'active' : '') + '" data-nav="study">学習モード</button>' +
-        '<button type="button" class="nav-btn ' + (state.activeTab === 'reference' ? 'active' : '') + '" data-nav="reference">範囲・公式集</button>' +
+        '<button type="button" class="nav-btn ' + (state.activeTab === 'past_exams' ? 'active' : '') + '" data-nav="past_exams">過去問</button>' +
+        '<button type="button" class="nav-btn ' + (state.activeTab === 'reference' ? 'active' : '') + '" data-nav="reference">範囲・公式</button>' +
         '<button type="button" class="nav-btn ' + (state.activeTab === 'manage' ? 'active' : '') + '" data-nav="manage">問題管理</button>' +
         '</nav>';
 
@@ -529,6 +577,49 @@
       '<p class="panel-sub">試験中は解説を出さず、終了後に一括採点（700点満点）と全問の解説を確認できます。</p></div>' +
       '<button type="button" class="btn-primary" id="btn-start-mock-2">模擬試験を開始する（28問）</button>' +
       '</div></section>'
+    );
+  }
+
+  function renderPastExams() {
+    const cards = PAST_EXAM_YEARS.map((yr) => {
+      const qs = PAST_EXAM_QUESTIONS.filter((q) => q.yearCode === yr.code);
+      let answered = 0;
+      let correct = 0;
+      qs.forEach((q) => {
+        const st = state.store.questionStats[q.id];
+        if (st && st.attempts > 0) {
+          answered += 1;
+          if (st.lastCorrect) correct += 1;
+        }
+      });
+      const pct = answered > 0 ? Math.round((correct / answered) * 100) + '%' : '—';
+      return (
+        '<div class="past-year-card">' +
+        '<div class="past-year-top">' +
+        '<h3>' + escapeHtml(yr.label) + ' 本試験</h3>' +
+        '<span class="count-pill">' + qs.length + '問収録</span>' +
+        '</div>' +
+        '<div class="past-year-stats">' +
+        '<span>解答済: <strong>' + answered + '/' + qs.length + '問</strong></span>' +
+        '<span>直近正答率: <strong>' + pct + '</strong></span>' +
+        '</div>' +
+        '<div class="past-year-actions">' +
+        '<button type="button" class="btn-secondary btn-sm" data-past-study="' + yr.code + '">1問ずつ即時解説</button>' +
+        '<button type="button" class="btn-primary btn-sm" data-past-mock="' + yr.code + '">試験形式で解く</button>' +
+        '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    return (
+      '<section class="panel">' +
+      '<div class="panel-header-between">' +
+      '<div><h2>過去問セクション（本試験PDF取り込み：計 ' + PAST_EXAM_QUESTIONS.length + ' 問）</h2>' +
+      '<p class="panel-sub">公開されている本試験PDF・公式正解から取り込んだ過去問を年度別・ランダムで演習できます。</p></div>' +
+      '<button type="button" class="btn-primary" id="btn-past-random5">本試験過去問からランダム5問</button>' +
+      '</div>' +
+      '<div class="past-year-grid">' + cards + '</div>' +
+      '</section>'
     );
   }
 
@@ -941,6 +1032,8 @@
       mainContent = renderDashboard();
     } else if (state.activeTab === 'study') {
       mainContent = renderStudyLauncher();
+    } else if (state.activeTab === 'past_exams') {
+      mainContent = renderPastExams();
     } else if (state.activeTab === 'reference') {
       mainContent = renderReference();
     } else {
@@ -1071,6 +1164,15 @@
 
     document.querySelectorAll('[data-start-cat]').forEach((btn) => {
       btn.onclick = () => startStudyMode(btn.getAttribute('data-start-cat'));
+    });
+
+    const btnPastRand5 = document.getElementById('btn-past-random5');
+    if (btnPastRand5) btnPastRand5.onclick = startPastExamRandom5;
+    document.querySelectorAll('[data-past-study]').forEach((btn) => {
+      btn.onclick = () => startPastExamYear(btn.getAttribute('data-past-study'), false);
+    });
+    document.querySelectorAll('[data-past-mock]').forEach((btn) => {
+      btn.onclick = () => startPastExamYear(btn.getAttribute('data-past-mock'), true);
     });
 
     document.querySelectorAll('[data-study-source]').forEach((btn) => {
@@ -1229,7 +1331,10 @@
     const btnRetry = document.getElementById('btn-quiz-retry');
     if (btnRetry && state.quiz) {
       btnRetry.onclick = () => {
-        if (state.quiz.mode === 'mock') startMockExamMode();
+        if (state.quiz.categoryId === 'past_random5') startPastExamRandom5();
+        else if (state.quiz.categoryId && state.quiz.categoryId.startsWith('past_')) {
+          startPastExamYear(state.quiz.categoryId.slice(5), state.quiz.mode === 'mock');
+        } else if (state.quiz.mode === 'mock') startMockExamMode();
         else if (state.quiz.mode === 'weakness') startWeaknessMode();
         else startStudyMode(state.quiz.categoryId || 'all');
       };

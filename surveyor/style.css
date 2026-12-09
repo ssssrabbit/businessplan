@@ -1730,15 +1730,16 @@ textarea {
   .main-nav {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 4px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 3px;
   }
 
   .nav-btn {
-    padding: 6px 4px;
-    font-size: 0.74rem;
+    padding: 6px 2px;
+    font-size: 0.68rem;
     text-align: center;
     justify-content: center;
+    white-space: nowrap;
   }
 
   .app-main {
@@ -1926,4 +1927,58 @@ textarea {
     width: auto;
     padding: 10px;
   }
+}
+
+/* Past Exams Section */
+.past-year-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+@media (max-width: 700px) {
+  .past-year-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.past-year-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  background: #fcfdff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.past-year-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.past-year-top h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.past-year-stats {
+  display: flex;
+  gap: 14px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.past-year-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.past-year-actions button {
+  flex: 1;
+  min-width: 120px;
 }

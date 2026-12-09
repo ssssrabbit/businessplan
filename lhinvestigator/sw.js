@@ -1,9 +1,10 @@
-const CACHE_NAME = 'lhinvestigator-pwa-v1';
+const CACHE_NAME = 'lhinvestigator-pwa-v2';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './data.js',
+  './past_exams.js',
   './storage.js',
   './app.js',
   './manifest.webmanifest',

@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "土地家屋調査士試験 対策トレーナー",
   "short_name": "調査士対策",
   "description": "土地家屋調査士試験の分野別学習（ランダム5問・即時解説）・本番形式20問模擬試験・localStorage成長トラッカー",
@@ -13,13 +14,19 @@
       "src": "icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "icons/icon.svg",

@@ -1729,14 +1729,15 @@ textarea {
 
   .main-nav {
     width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-wrap: wrap;
     gap: 4px;
   }
 
   .nav-btn {
+    flex: 1 1 22%;
     padding: 6px 4px;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     text-align: center;
     justify-content: center;
     white-space: nowrap;
@@ -2132,4 +2133,93 @@ textarea {
   line-height: 1.6;
   white-space: pre-line;
   color: #1e293b;
+}
+
+/* Inline Glossary Chips & Drawer */
+.inline-glossary-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #f8fafc;
+  color: #0f766e;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.inline-glossary-chip:hover {
+  background: #f0fdfa;
+  border-color: #0d9488;
+}
+
+.inline-glossary-chip.active {
+  background: #0d9488;
+  border-color: #0d9488;
+  color: #fff;
+}
+
+.inline-glossary-drawer {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  border-left: 4px solid #0d9488;
+}
+
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+@media (max-width: 740px) {
+  .glossary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.glossary-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  background: #fcfdff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.glossary-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.glossary-card-top h3 {
+  margin: 0;
+  font-size: 0.96rem;
+}
+
+.glossary-reading {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.glossary-summary {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.glossary-detail {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
 }

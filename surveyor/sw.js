@@ -1,10 +1,11 @@
-const CACHE_NAME = 'sokuryoushi-pwa-v2';
+const CACHE_NAME = 'sokuryoushi-pwa-v3';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './data.js',
   './past_exams.js',
+  './laws.js',
   './storage.js',
   './app.js',
   './manifest.webmanifest',

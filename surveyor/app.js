@@ -3,6 +3,7 @@
     window.EXAM_DATA;
   const PAST_EXAM_QUESTIONS = window.PAST_EXAM_QUESTIONS || [];
   const PAST_EXAM_YEARS = window.PAST_EXAM_YEARS || [];
+  const RELATED_LAWS = window.RELATED_LAWS || [];
   const Storage = window.ExamStorage;
 
   const state = {
@@ -13,6 +14,8 @@
     studyShuffle: true,
     // Reference filter
     refCategory: 'all',
+    lawFilter: 'all',
+    lawSearch: '',
     // Manager state
     mgrSearch: '',
     mgrCategory: 'all',
@@ -36,6 +39,20 @@
       .replace(/'/g, '&#39;');
   }
 
+  function highlightLawKeywords(text, keywords) {
+    let html = escapeHtml(text);
+    if (!Array.isArray(keywords) || keywords.length === 0) return html;
+    // Sort longest first so longer phrases match before shorter substrings
+    const sorted = keywords
+      .slice()
+      .filter((k) => k && k.trim())
+      .sort((a, b) => b.length - a.length)
+      .map((k) => escapeHtml(k).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    if (sorted.length === 0) return html;
+    const re = new RegExp('(' + sorted.join('|') + ')', 'g');
+    return html.replace(re, '<strong class="law-kw"></strong>');
+  }
+
   function shuffleArray(arr) {
     const copy = arr.slice();
     for (let i = copy.length - 1; i > 0; i--) {
@@ -45,6 +62,84 @@
       copy[j] = tmp;
     }
     return copy;
+  }
+
+  function findMatchingLawArticles(text) {
+    if (!text || !RELATED_LAWS || RELATED_LAWS.length === 0) return [];
+    const norm = String(text).replace(/[０-９]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+    const lawById = {};
+    RELATED_LAWS.forEach((l) => { lawById[l.lawId] = l; });
+
+    function resolveLawId(prefix, currentId) {
+      if (!prefix) return currentId;
+      if (prefix.indexOf('施行令') !== -1) return '324CO0000000322';
+      if (prefix.indexOf('測量法') !== -1) return '324AC0000000188';
+      if (prefix.indexOf('地理空間') !== -1) return '419AC1000000063';
+      if (prefix.indexOf('調査士法') !== -1) return '325AC1000000228';
+      if (prefix.indexOf('規則') !== -1) return '417M60000010018';
+      if (prefix.indexOf('民法') !== -1) return '129AC0000000089';
+      if (prefix.indexOf('区分所有') !== -1) return '337AC0000000069';
+      if (prefix.indexOf('不動産登記法') !== -1) return '416AC0000000123';
+      if (prefix === '法') return '324AC0000000188';
+      return currentId;
+    }
+
+    const re = /(測量法施行令|測量法|地理空間情報活用推進基本法|土地家屋調査士法|調査士法|不動産登記規則|規則|不動産登記法|民法|建物の区分所有等に関する法律|区分所有法|法)?\s*第?\s*(\d+)\s*条(?:\s*の\s*(\d+))?/g;
+    let currentLawId = '324AC0000000188';
+    const seen = new Set();
+    const results = [];
+    let m;
+    while ((m = re.exec(norm)) !== null) {
+      if (m[1]) currentLawId = resolveLawId(m[1], currentLawId);
+      const artNum = m[3] ? m[2] + '_' + m[3] : m[2];
+      const law = lawById[currentLawId] || lawById['324AC0000000188'];
+      if (!law) continue;
+      const art = law.articles.find((a) => a.num === artNum);
+      if (art) {
+        const uid = law.lawId + ':' + art.num;
+        if (!seen.has(uid)) {
+          seen.add(uid);
+          results.push({ uid: uid, law: law, article: art });
+        }
+      }
+    }
+    return results;
+  }
+
+  function renderInlineLawSection(text, keyPrefix) {
+    const matches = findMatchingLawArticles(text);
+    if (matches.length === 0 || !state.quiz) return '';
+    if (!state.quiz.openLawKeys) state.quiz.openLawKeys = {};
+
+    const chips = matches
+      .map((item) => {
+        const k = keyPrefix + '::' + item.uid;
+        const isOpen = !!state.quiz.openLawKeys[k];
+        return (
+          '<button type="button" class="inline-law-chip ' + (isOpen ? 'active' : '') + '" data-toggle-inline-law="' + escapeHtml(k) + '">' +
+          '条文 ' + escapeHtml(item.law.lawName + ' ' + item.article.articleTitle) + (isOpen ? ' ▲' : ' ▼') +
+          '</button>'
+        );
+      })
+      .join('');
+
+    const drawers = matches
+      .map((item) => {
+        const k = keyPrefix + '::' + item.uid;
+        if (!state.quiz.openLawKeys[k]) return '';
+        return (
+          '<div class="inline-law-drawer">' +
+          '<div class="inline-law-drawer-head">' +
+          '<span>' + escapeHtml(item.law.lawName + ' ' + item.article.articleTitle + (item.article.caption ? ' ' + item.article.caption : '')) + '</span>' +
+          '<a class="law-egov-link" href="' + escapeHtml(item.law.eGovUrl) + '" target="_blank" rel="noopener noreferrer">e-Gov ↗</a>' +
+          '</div>' +
+          '<p class="inline-law-drawer-body">' + highlightLawKeywords(item.article.text, item.law.keywords) + '</p>' +
+          '</div>'
+        );
+      })
+      .join('');
+
+    return '<div class="inline-law-wrap"><div class="inline-law-chips">' + chips + '</div>' + drawers + '</div>';
   }
 
   function getAllQuestions() {
@@ -379,6 +474,7 @@
         '<button type="button" class="nav-btn ' + (state.activeTab === 'dashboard' ? 'active' : '') + '" data-nav="dashboard">成長・変化</button>' +
         '<button type="button" class="nav-btn ' + (state.activeTab === 'study' ? 'active' : '') + '" data-nav="study">学習モード</button>' +
         '<button type="button" class="nav-btn ' + (state.activeTab === 'past_exams' ? 'active' : '') + '" data-nav="past_exams">過去問</button>' +
+        '<button type="button" class="nav-btn ' + (state.activeTab === 'laws' ? 'active' : '') + '" data-nav="laws">関連法律</button>' +
         '<button type="button" class="nav-btn ' + (state.activeTab === 'reference' ? 'active' : '') + '" data-nav="reference">範囲・公式</button>' +
         '<button type="button" class="nav-btn ' + (state.activeTab === 'manage' ? 'active' : '') + '" data-nav="manage">問題管理</button>' +
         '</nav>';
@@ -623,6 +719,80 @@
     );
   }
 
+  function renderLaws() {
+    const filterPills =
+      '<button type="button" class="filter-pill ' + (state.lawFilter === 'all' ? 'active' : '') + '" data-law-filter="all">すべて</button>' +
+      RELATED_LAWS.map(
+        (law) =>
+          '<button type="button" class="filter-pill ' +
+          (state.lawFilter === law.lawId ? 'active' : '') +
+          '" data-law-filter="' +
+          law.lawId +
+          '">' +
+          escapeHtml(law.lawName) +
+          '</button>'
+      ).join('');
+
+    const q = state.lawSearch.trim().toLowerCase();
+
+    const groupsHtml = RELATED_LAWS.filter(
+      (law) => state.lawFilter === 'all' || law.lawId === state.lawFilter
+    )
+      .map((law) => {
+        const arts = law.articles.filter((a) => {
+          if (!q) return true;
+          return (
+            a.articleTitle.toLowerCase().includes(q) ||
+            a.caption.toLowerCase().includes(q) ||
+            a.text.toLowerCase().includes(q)
+          );
+        });
+        if (arts.length === 0) return '';
+
+        const artsHtml = arts
+          .map(
+            (a) =>
+              '<div class="law-article-card">' +
+              '<div class="law-article-head">' +
+              '<span class="law-article-title">' + escapeHtml(a.articleTitle) + '</span>' +
+              (a.caption ? '<span class="law-article-caption">' + escapeHtml(a.caption) + '</span>' : '') +
+              '</div>' +
+              '<p class="law-article-body">' + highlightLawKeywords(a.text, law.keywords) + '</p>' +
+              '</div>'
+          )
+          .join('');
+
+        return (
+          '<section class="panel">' +
+          '<div class="law-group-header">' +
+          '<div class="law-group-title">' +
+          '<h3>' + escapeHtml(law.lawName) + '</h3>' +
+          '<span class="law-num-badge">（' + escapeHtml(law.lawNum) + '・' + arts.length + '条収録）</span>' +
+          '</div>' +
+          '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">' +
+          '<button type="button" class="btn-link" data-start-cat="' + law.category + '">この分野を解く →</button>' +
+          '<a class="law-egov-link" href="' + escapeHtml(law.eGovUrl) + '" target="_blank" rel="noopener noreferrer">e-Gov全文 ↗</a>' +
+          '</div>' +
+          '</div>' +
+          '<div class="law-articles-list">' + artsHtml + '</div>' +
+          '</section>'
+        );
+      })
+      .join('');
+
+    return (
+      '<section class="panel">' +
+      '<h2>関連法律（試験頻出条文・重要キーワード強調）</h2>' +
+      '<p class="panel-sub">過去問・想定問題で問われる条文をe-Gov法令データから引用し、試験で狙われる重要語句を<strong class="law-kw">赤い太字</strong>で強調しています。</p>' +
+      '<div class="manager-filters" style="margin-top:12px;">' +
+      '<div class="search-box"><input type="text" id="law-search-input" value="' + escapeHtml(state.lawSearch) + '" placeholder="条文番号・キーワードで検索（例: 承認、1月、過料）..." /></div>' +
+      '</div>' +
+      '<div class="filter-pills">' + filterPills + '</div>' +
+      '</section>' +
+      (groupsHtml || '<section class="panel"><p class="panel-sub">検索条件に一致する条文はありませんでした。</p></section>')
+    );
+  }
+
   function renderReference() {
     const scopeCards = CATEGORIES.map(
       (cat) =>
@@ -851,7 +1021,7 @@
                 '</ul>' +
                 '<div class="explanation-box">' +
                 '<div class="explanation-header"><span>解説・ポイント</span><span class="ref-pill">' + escapeHtml(q.reference) + '</span></div>' +
-                '<p class="explanation-body">' + escapeHtml(q.explanation) + '</p>' +
+                '<p class="explanation-body">' + escapeHtml(q.explanation) + '</p>' + renderInlineLawSection(q.question + ' ' + q.explanation + ' ' + q.reference, 'study-' + q.id) + renderInlineLawSection(q.question + ' ' + q.explanation + ' ' + q.reference, 'rev-' + q.id) +
                 '</div></div>'
               : '') +
             '</div>'
@@ -992,7 +1162,7 @@
       (isBookmarked ? '★ 復習リスト済' : '☆ 要復習') +
       '</button></div></div>' +
       '<h2 class="quiz-title">' + escapeHtml(q.title) + '</h2>' +
-      '<p class="quiz-question-text">' + escapeHtml(q.question) + '</p>' +
+      '<p class="quiz-question-text">' + escapeHtml(q.question) + '</p>' + (!isMock ? renderInlineLawSection(q.question, 'stem-' + q.id) : '') +
       '<div class="choices-list">' + choicesHtml + '</div>' +
       actionBarHtml +
       '</div></div>'
@@ -1034,6 +1204,8 @@
       mainContent = renderStudyLauncher();
     } else if (state.activeTab === 'past_exams') {
       mainContent = renderPastExams();
+    } else if (state.activeTab === 'laws') {
+      mainContent = renderLaws();
     } else if (state.activeTab === 'reference') {
       mainContent = renderReference();
     } else {
@@ -1186,6 +1358,26 @@
     if (shuffleChk) {
       shuffleChk.onchange = () => {
         state.studyShuffle = shuffleChk.checked;
+      };
+    }
+
+    document.querySelectorAll('[data-law-filter]').forEach((btn) => {
+      btn.onclick = () => {
+        state.lawFilter = btn.getAttribute('data-law-filter');
+        render();
+      };
+    });
+
+    const lawSearchInput = document.getElementById('law-search-input');
+    if (lawSearchInput) {
+      lawSearchInput.oninput = () => {
+        state.lawSearch = lawSearchInput.value;
+        render();
+        const el = document.getElementById('law-search-input');
+        if (el) {
+          el.focus();
+          el.setSelectionRange(el.value.length, el.value.length);
+        }
       };
     }
 
@@ -1416,6 +1608,16 @@
     }
 
     // Review expanders
+    document.querySelectorAll('[data-toggle-inline-law]').forEach((btn) => {
+      btn.onclick = () => {
+        if (!state.quiz) return;
+        if (!state.quiz.openLawKeys) state.quiz.openLawKeys = {};
+        const k = btn.getAttribute('data-toggle-inline-law');
+        state.quiz.openLawKeys[k] = !state.quiz.openLawKeys[k];
+        render();
+      };
+    });
+
     document.querySelectorAll('[data-toggle-review]').forEach((el) => {
       el.onclick = () => {
         const qId = el.getAttribute('data-toggle-review');

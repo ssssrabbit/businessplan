@@ -1,184 +1,486 @@
 (function () {
-  window.GLOSSARY_TERMS = [
-    {
-      id: 'gl-hyoudai-touki',
-      term: '表題登記・表示に関する登記',
-      reading: 'ひょうだいとうき',
-      aliases: ['表題登記', '表示に関する登記'],
-      category: 'fudousan_gen',
-      summary: '不動産の物理的現況（所在・地番・地目・地積・構造・床面積等）を登記記録の表題部に記録する登記。',
-      detail: '土地家屋調査士の専管業務。原則として事由発生日から1か月以内の申請義務があり、怠ると10万円以下の過料。登録免許税は非課税で、登記官の職権登記も可能。',
-    },
-    {
-      id: 'gl-jitchi-chousa',
-      term: '実地調査・職権登記',
-      reading: 'じっちちょうさ・しょっけんとうき',
-      aliases: ['実地調査', '職権登記', '職権'],
-      category: 'fudousan_gen',
-      summary: '登記官が現地に立ち入り現況を調査できる権限（法29条）と、申請なしで登記できる権限（法28条）。',
-      detail: '表示に関する登記は公的台帳としての正確性確保が目的のため職権登記が可能。土地は日出〜日没、建物は占有者への事前通知等が必要。',
-    },
-    {
-      id: 'gl-daii-shinsei',
-      term: '代位申請',
-      reading: 'だいいしんせい',
-      aliases: ['代位申請'],
-      category: 'fudousan_gen',
-      summary: '債権者などが自己の権利保全のため、本来の申請義務者に代わって表示登記等を申請すること。',
-      detail: '登記完了後、登記完了証は「申請人（代位者）」に交付され、被代位者には「登記完了の通知」が行われる。',
-    },
-    {
-      id: 'gl-kyakka-shinsa',
-      term: '却下事由・審査請求',
-      reading: 'きゃっかじゆう・しんさせいきゅう',
-      aliases: ['却下', '審査請求'],
-      category: 'fudousan_gen',
-      summary: '不備のある申請を退ける処分（法25条）と、登記官の処分に対する不服申立て（法156条）。',
-      detail: '却下処分への審査請求は、裁判所ではなく当該登記官を監督する「法務局又は地方法務局の長」に対して行う。',
-    },
-    {
-      id: 'gl-14jo-chizu',
-      term: '法14条地図・公図',
-      reading: 'ほう14じょうちず・こうず',
-      aliases: ['法14条地図', '地図に準ずる図面', '公図', '地図訂正'],
-      category: 'fudousan_land',
-      summary: '登記所に備え付けられる土地の区画を明確にする地図（1項）と、地図が備わるまでの代替図面（4項・公図）。',
-      detail: '14条地図は地籍図等を基にした高精度の図面であるのに対し、地図に準ずる図面（公図）は明治期の図面を起源とするものが多く形状・位置の精度に限界がある。',
-    },
-    {
-      id: 'gl-chimoku-chiseki',
-      term: '地目・地積の端数処理',
-      reading: 'ちもく・ちせき',
-      aliases: ['地目', '地積', '雑種地', '鉱泉地'],
-      category: 'fudousan_land',
-      summary: '土地の用途区分（23種類）と、登記記録に記載する面積の丸め方（規則99条・100条）。',
-      detail: '地積は「宅地・鉱泉地・10㎡以下の土地」が0.01㎡未満切捨て、それ以外の「10㎡を超える土地（田・畑・山林・雑種地等）」は1㎡未満切捨て。',
-    },
-    {
-      id: 'gl-gappitsu',
-      term: '合筆の制限',
-      reading: 'がっぴつのせいげん',
-      aliases: ['合筆', '合筆の登記', '分筆'],
-      category: 'fudousan_land',
-      summary: '複数の隣接する土地を1筆にまとめる登記における6つの禁止要件（法41条）。',
-      detail: '接続しない、地目相違、地番区域相違、所有者/持分相違、所有権登記の有無の相違、所有権以外の権利の登記がある場合は合筆不可（承役地の地役権等は例外）。',
-    },
-    {
-      id: 'gl-chiseki-sokuryozu',
-      term: '地積測量図・全筆求積',
-      reading: 'ちせきそくりょうず',
-      aliases: ['地積測量図', '残地求積', '全筆求積'],
-      category: 'fudousan_land',
-      summary: '土地の筆界点座標・辺長・地積を記載する図面（縮尺原則1/250）。',
-      detail: '分筆登記では原則として分筆後のすべての土地を実測する「全筆求積」が必要であり、残地求積は原則認められない。',
-    },
-    {
-      id: 'gl-tatemono-nintei',
-      term: '建物の認定要件',
-      reading: 'たてもののにんていようけん',
-      aliases: ['定着性', '外気分断性', '用途性', '建物認定'],
-      category: 'fudousan_bldg',
-      summary: '登記できる建物に求められる3要件：①定着性、②外気分断性（屋根＋周壁）、③用途性（規則111条）。',
-      detail: '周壁のないカーポートや東屋（外気分断性欠如）、移動可能なトレーラーハウス（定着性欠如）は原則建物として登記できない。',
-    },
-    {
-      id: 'gl-hekishin-uchinori',
-      term: '壁芯計算・内法計算',
-      reading: 'へきしんけいさん・うちのりのけいさん',
-      aliases: ['壁芯計算', '壁芯', '内法計算', '内法', '床面積'],
-      category: 'fudousan_bldg',
-      summary: '一般建物は壁の中心線（壁芯）、区分建物は壁の内側線（内法）で床面積を算出するルール（規則115条）。',
-      detail: 'いずれも0.01㎡未満切捨て。階段室・エレベーターシャフトは各階床面積に算入し、吹き抜け・外気開放ピロティ・一定基準の出窓は不算入。',
-    },
-    {
-      id: 'gl-gattai-gappei',
-      term: '建物の合体と合併',
-      reading: 'たてもののがったい・がっぺい',
-      aliases: ['合体', '合併', '建物の分割'],
-      category: 'fudousan_bldg',
-      summary: '物理的に1棟に結合するのが「合体」（1か月以内の義務）、登記上1個にまとめるのが「合併」（任意）。',
-      detail: '合体は「合体後の表題登記＋合体前の表題抹消」を一の申請情報で一括申請する（法49条）。分割は附属建物を独立させる登記。',
-    },
-    {
-      id: 'gl-tatemono-zumen',
-      term: '建物図面・各階平面図',
-      reading: 'たてものずめん・かくかいへいめんず',
-      aliases: ['建物図面', '各階平面図'],
-      category: 'fudousan_bldg',
-      summary: '敷地と建物の位置関係を示す建物図面（原則1/500）と、各階の形状・床面積を示す各階平面図（原則1/250）。',
-      detail: '種類変更のみで位置・形状・床面積に変化がない場合は、各階平面図の添付は不要となる。',
-    },
-    {
-      id: 'gl-shikichiken',
-      term: '敷地権・分離処分の禁止',
-      reading: 'しきいちけん',
-      aliases: ['敷地権', '敷地利用権', '規約共用部分', '区分建物'],
-      category: 'kubun_hikkai',
-      summary: '区分建物の専有部分と一体化して登記される敷地利用権（区分所有法22条）。',
-      detail: '敷地権たる旨の登記がある土地は、原則として専有部分と分離して土地持分だけを処分することはできない。',
-    },
-    {
-      id: 'gl-hikkai-tokutei',
-      term: '筆界特定制度',
-      reading: 'ひっかいてくていせいど',
-      aliases: ['筆界特定', '筆界', '所有権界', '筆界調査委員', '境界確定訴訟'],
-      category: 'kubun_hikkai',
-      summary: '登記された時の公法上の境（筆界）の現地位置を筆界特定登記官が特定する行政手続。',
-      detail: '裁判の判決のような既判力はなく、不服がある場合は境界確定訴訟を提起できる（筆界特定自体への審査請求は不可）。',
-    },
-    {
-      id: 'gl-chosashi-hou',
-      term: '土地家屋調査士法・ADR代理',
-      reading: 'とちかおくちょうさしほう',
-      aliases: ['土地家屋調査士', 'ADR', '民間紛争解決手続', '懲戒処分', '土地家屋調査士法人'],
-      category: 'kubun_hikkai',
-      summary: '調査士の業務・義務（応諾・守秘・1事務所主義）・法人制度・懲戒（法務大臣）を定める法律。',
-      detail: '法務大臣の認定を受けた調査士は原則として弁護士と共同でADR代理業務を行える。懲戒は戒告・2年以内の業務停止・業務禁止の3種。',
-    },
-    {
-      id: 'gl-taikou-yoken',
-      term: '対抗要件・背信的悪意者',
-      reading: 'たいこうようけん・はいしんてきあくいしゃ',
-      aliases: ['対抗要件', '第三者', '背信的悪意者', '不法占拠者'],
-      category: 'civil',
-      summary: '不動産物権変動を第三者に対抗するには登記が必要（民法177条）。',
-      detail: '単なる悪意者は保護されるが、信義則に反する「背信的悪意者」や無権利の「不法占拠者」に対しては登記なくして対抗できる。',
-    },
-    {
-      id: 'gl-shutoku-jiko',
-      term: '取得時効と登記',
-      reading: 'しゅとくじこうととうき',
-      aliases: ['取得時効', '時効取得'],
-      category: 'civil',
-      summary: '所有の意思・平穏・公然の占有により10年（善意無過失）または20年で所有権を取得（民法162条）。',
-      detail: '時効完成「前」の第三者には登記なく対抗できるが、時効完成「後」の第三者には先に登記を備えなければ対抗できない。',
-    },
-    {
-      id: 'gl-ekkyo-eda',
-      term: '相隣関係（越境枝・囲繞地）',
-      reading: 'そうりんかんけい',
-      aliases: ['相隣関係', '囲繞地', '囲繞地通行権', '共有'],
-      category: 'civil',
-      summary: '隣地同士の権利調整ルール（民法210条〜234条）。',
-      detail: '根は自ら切除可。枝は催告後相当期間経過等の例外で自ら切除可（改正民法233条）。建物築造は境界線から50cm以上離す。',
-    },
-    {
-      id: 'gl-souzoku-bun',
-      term: '法定相続分・相続放棄・遺留分',
-      reading: 'ほうていそうぞくぶん',
-      aliases: ['法定相続分', '相続放棄', '遺留分', '遺産分割'],
-      category: 'civil',
-      summary: '配偶者と子(1/2・1/2)、配偶者と親(2/3・1/3)、配偶者と兄弟姉妹(3/4・1/4)。',
-      detail: '法定相続分を超える承継は登記が対抗要件（899条の2）。相続放棄は代襲相続しない。兄弟姉妹に遺留分はない。',
-    },
-    {
-      id: 'gl-zahyo-hou',
-      term: '座標法（倍面積・辺長）',
-      reading: 'ざひょうほう',
-      aliases: ['座標法', '倍面積', '仮原点', '複素数'],
-      category: 'survey_calc',
-      summary: '境界点の平面直角座標から多角形の面積を求める計算式：2S＝|ΣXᵢ(Yᵢ₊₁−Yᵢ₋₁)|。',
-      detail: '全座標から仮原点を引いても面積は変わらない。2点間の辺長は √(ΔX²＋ΔY²)、複素数では |(x₂−x₁)＋(y₂−y₁)i| で求められる。',
-    },
-  ];
+  window.GLOSSARY_CARDS = [
+  {
+    "id": "term_54",
+    "term": "土地家屋調査士",
+    "aliases": [],
+    "count": 100,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_6",
+    "term": "所有権",
+    "aliases": [],
+    "count": 58,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_3",
+    "term": "表題部",
+    "aliases": [],
+    "count": 43,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_0",
+    "term": "表題登記",
+    "aliases": [],
+    "count": 36,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_25",
+    "term": "区分建物",
+    "aliases": [],
+    "count": 34,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_5",
+    "term": "表題部所有者",
+    "aliases": [],
+    "count": 29,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_26",
+    "term": "一棟の建物",
+    "aliases": [],
+    "count": 23,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_87",
+    "term": "登記記録",
+    "aliases": [],
+    "count": 23,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_94",
+    "term": "抵当権",
+    "aliases": [],
+    "count": 17,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_59",
+    "term": "附属建物",
+    "aliases": [],
+    "count": 16,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_12",
+    "term": "分筆",
+    "aliases": [
+      "分筆の登記"
+    ],
+    "count": 16,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_51",
+    "term": "地積",
+    "aliases": [],
+    "count": 15,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_32",
+    "term": "敷地権",
+    "aliases": [],
+    "count": 13,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_36",
+    "term": "床面積",
+    "aliases": [],
+    "count": 13,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_86",
+    "term": "登記官",
+    "aliases": [],
+    "count": 13,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_7",
+    "term": "筆界",
+    "aliases": [],
+    "count": 13,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_13",
+    "term": "合筆",
+    "aliases": [
+      "合筆の登記"
+    ],
+    "count": 13,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_46",
+    "term": "共有",
+    "aliases": [],
+    "count": 12,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_8",
+    "term": "筆界特定",
+    "aliases": [],
+    "count": 11,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_28",
+    "term": "共用部分",
+    "aliases": [],
+    "count": 11,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_50",
+    "term": "地目",
+    "aliases": [],
+    "count": 11,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_1",
+    "term": "表示に関する登記",
+    "aliases": [],
+    "count": 8,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_21",
+    "term": "地積測量図",
+    "aliases": [],
+    "count": 8,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_19",
+    "term": "分割",
+    "aliases": [
+      "建物の分割"
+    ],
+    "count": 8,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_52",
+    "term": "地番",
+    "aliases": [],
+    "count": 8,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_60",
+    "term": "登記識別情報",
+    "aliases": [],
+    "count": 6,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_24",
+    "term": "各階平面図",
+    "aliases": [],
+    "count": 6,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_14",
+    "term": "地積更正",
+    "aliases": [
+      "地積に関する更正の登記"
+    ],
+    "count": 6,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_17",
+    "term": "滅失登記",
+    "aliases": [
+      "滅失の登記"
+    ],
+    "count": 6,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_23",
+    "term": "建物図面",
+    "aliases": [],
+    "count": 6,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_93",
+    "term": "地役権",
+    "aliases": [],
+    "count": 6,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_18",
+    "term": "合体",
+    "aliases": [
+      "建物の合体"
+    ],
+    "count": 6,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_38",
+    "term": "占有",
+    "aliases": [],
+    "count": 6,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_49",
+    "term": "地図に準ずる図面",
+    "aliases": [],
+    "count": 5,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_58",
+    "term": "主である建物",
+    "aliases": [],
+    "count": 5,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_27",
+    "term": "専有部分",
+    "aliases": [],
+    "count": 5,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_75",
+    "term": "土地家屋調査士会",
+    "aliases": [],
+    "count": 4,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_67",
+    "term": "却下",
+    "aliases": [],
+    "count": 4,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_90",
+    "term": "一筆",
+    "aliases": [],
+    "count": 4,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_100",
+    "term": "宅地",
+    "aliases": [],
+    "count": 4,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_76",
+    "term": "日本土地家屋調査士会連合会",
+    "aliases": [],
+    "count": 3,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_9",
+    "term": "筆界特定登記官",
+    "aliases": [],
+    "count": 3,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_31",
+    "term": "敷地利用権",
+    "aliases": [],
+    "count": 3,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_53",
+    "term": "家屋番号",
+    "aliases": [],
+    "count": 3,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_65",
+    "term": "電子申請",
+    "aliases": [],
+    "count": 3,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_70",
+    "term": "職権登記",
+    "aliases": [
+      "職権"
+    ],
+    "count": 3,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_91",
+    "term": "承役地",
+    "aliases": [],
+    "count": 3,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_101",
+    "term": "雑種地",
+    "aliases": [],
+    "count": 3,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_22",
+    "term": "土地所在図",
+    "aliases": [],
+    "count": 2,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_16",
+    "term": "地目変更",
+    "aliases": [
+      "地目に関する変更の登記"
+    ],
+    "count": 2,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_20",
+    "term": "区分登記",
+    "aliases": [
+      "建物の区分"
+    ],
+    "count": 2,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_44",
+    "term": "限定承認",
+    "aliases": [],
+    "count": 2,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_66",
+    "term": "書面申請",
+    "aliases": [],
+    "count": 2,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_89",
+    "term": "実地調査",
+    "aliases": [],
+    "count": 2,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_56",
+    "term": "境界標",
+    "aliases": [],
+    "count": 2,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_92",
+    "term": "要役地",
+    "aliases": [],
+    "count": 2,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_96",
+    "term": "地上権",
+    "aliases": [],
+    "count": 2,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_98",
+    "term": "賃借権",
+    "aliases": [],
+    "count": 2,
+    "text": "",
+    "image": ""
+  }
+];
 })();

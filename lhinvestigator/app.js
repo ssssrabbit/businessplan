@@ -4,7 +4,7 @@
   const PAST_EXAM_QUESTIONS = window.PAST_EXAM_QUESTIONS || [];
   const PAST_EXAM_YEARS = window.PAST_EXAM_YEARS || [];
   const RELATED_LAWS = window.RELATED_LAWS || [];
-  const GLOSSARY_TERMS = window.GLOSSARY_TERMS || [];
+  let GLOSSARY_CARDS = window.GLOSSARY_CARDS || [];
   const Storage = window.ExamStorage;
 
   const state = {
@@ -109,95 +109,189 @@
     return results;
   }
 
-  function renderInlineLawSection(text, keyPrefix) {
-    const matches = findMatchingLawArticles(text);
-    if (matches.length === 0 || !state.quiz) return '';
-    if (!state.quiz.openLawKeys) state.quiz.openLawKeys = {};
-
-    const chips = matches
-      .map((item) => {
-        const k = keyPrefix + '::' + item.uid;
-        const isOpen = !!state.quiz.openLawKeys[k];
-        return (
-          '<button type="button" class="inline-law-chip ' + (isOpen ? 'active' : '') + '" data-toggle-inline-law="' + escapeHtml(k) + '">' +
-          '条文 ' + escapeHtml(item.law.lawName + ' ' + item.article.articleTitle) + (isOpen ? ' ▲' : ' ▼') +
-          '</button>'
-        );
-      })
-      .join('');
-
-    const drawers = matches
-      .map((item) => {
-        const k = keyPrefix + '::' + item.uid;
-        if (!state.quiz.openLawKeys[k]) return '';
-        return (
-          '<div class="inline-law-drawer">' +
-          '<div class="inline-law-drawer-head">' +
-          '<span>' + escapeHtml(item.law.lawName + ' ' + item.article.articleTitle + (item.article.caption ? ' ' + item.article.caption : '')) + '</span>' +
-          '<a class="law-egov-link" href="' + escapeHtml(item.law.eGovUrl) + '" target="_blank" rel="noopener noreferrer">e-Gov ↗</a>' +
-          '</div>' +
-          '<p class="inline-law-drawer-body">' + highlightLawKeywords(item.article.text, item.law.keywords) + '</p>' +
-          '</div>'
-        );
-      })
-      .join('');
-
-    return '<div class="inline-law-wrap"><div class="inline-law-chips">' + chips + '</div>' + drawers + '</div>';
+  function getSortedGlossaryMatchers() {
+    if (!GLOSSARY_CARDS || GLOSSARY_CARDS.length === 0) return [];
+    const list = [];
+    GLOSSARY_CARDS.forEach((g) => {
+      const terms = [g.term].concat(Array.isArray(g.aliases) ? g.aliases : []);
+      terms.forEach((t) => {
+        if (t && t.length >= 2) {
+          list.push({ needle: t, card: g });
+        }
+      });
+    });
+    list.sort((a, b) => b.needle.length - a.needle.length);
+    return list;
   }
 
+  function findLawMatchSpans(text) {
+    if (!text || !RELATED_LAWS || RELATED_LAWS.length === 0) return [];
+    const norm = String(text).replace(/[０-９]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+    const lawById = {};
+    RELATED_LAWS.forEach((l) => { lawById[l.lawId] = l; });
 
-  function findMatchingGlossaryTerms(text) {
-    if (!text || !GLOSSARY_TERMS || GLOSSARY_TERMS.length === 0) return [];
-    const matched = [];
-    const seen = new Set();
-    for (let i = 0; i < GLOSSARY_TERMS.length; i++) {
-      const g = GLOSSARY_TERMS[i];
-      const keys = (g.aliases && g.aliases.length > 0 ? g.aliases : [g.term]);
-      if (keys.some((k) => text.indexOf(k) !== -1)) {
-        if (!seen.has(g.id)) {
-          seen.add(g.id);
-          matched.push(g);
-        }
+    function resolveLawId(prefix, currentId) {
+      if (!prefix) return currentId;
+      if (prefix.indexOf('施行令') !== -1) return '324CO0000000322';
+      if (prefix.indexOf('測量法') !== -1) return '324AC0000000188';
+      if (prefix.indexOf('地理空間') !== -1) return '419AC1000000063';
+      if (prefix.indexOf('調査士法') !== -1) return '325AC1000000228';
+      if (prefix.indexOf('規則') !== -1) return '417M60000010018';
+      if (prefix.indexOf('民法') !== -1) return '129AC0000000089';
+      if (prefix.indexOf('区分所有') !== -1) return '337AC0000000069';
+      if (prefix.indexOf('不動産登記法') !== -1) return '416AC0000000123';
+      if (prefix === '法') return '416AC0000000123';
+      return currentId;
+    }
+
+    const re = /(測量法施行令|測量法|地理空間情報活用推進基本法|土地家屋調査士法|調査士法|不動産登記規則|規則|不動産登記法|民法|建物の区分所有等に関する法律|区分所有法|法)?\s*第?\s*(\d+)\s*条(?:\s*の\s*(\d+))?/g;
+    let currentLawId = '416AC0000000123';
+    const spans = [];
+    let m;
+    while ((m = re.exec(norm)) !== null) {
+      if (m[1]) currentLawId = resolveLawId(m[1], currentLawId);
+      if (!m[1] && m[0].indexOf('第') === -1) continue;
+      const artNum = m[3] ? m[2] + '_' + m[3] : m[2];
+      const law = lawById[currentLawId] || lawById['416AC0000000123'];
+      if (!law) continue;
+      const art = law.articles.find((a) => a.num === artNum);
+      if (art) {
+        spans.push({
+          start: m.index,
+          end: m.index + m[0].length,
+          type: 'law',
+          uid: law.lawId + ':' + art.num,
+        });
       }
     }
-    return matched.slice(0, 6);
+    return spans;
   }
 
-  function renderInlineGlossarySection(text, keyPrefix) {
-    const matches = findMatchingGlossaryTerms(text);
-    if (matches.length === 0 || !state.quiz) return '';
-    if (!state.quiz.openGlossaryKeys) state.quiz.openGlossaryKeys = {};
+  function renderRichText(text, keyPrefix, enableLinks) {
+    if (!text) return '';
+    if (!enableLinks) return escapeHtml(text);
 
-    const chips = matches
-      .map((g) => {
-        const k = keyPrefix + '::' + g.id;
-        const isOpen = !!state.quiz.openGlossaryKeys[k];
-        return (
-          '<button type="button" class="inline-glossary-chip ' + (isOpen ? 'active' : '') + '" data-toggle-inline-glossary="' + escapeHtml(k) + '">' +
-          '用語 ' + escapeHtml(g.term) + (isOpen ? ' ▲' : ' ▼') +
-          '</button>'
-        );
-      })
-      .join('');
+    const str = String(text);
+    const spans = findLawMatchSpans(str);
+    const matchers = getSortedGlossaryMatchers();
 
-    const drawers = matches
-      .map((g) => {
-        const k = keyPrefix + '::' + g.id;
-        if (!state.quiz.openGlossaryKeys[k]) return '';
-        const cat = CATEGORY_MAP[g.category];
-        return (
-          '<div class="inline-glossary-drawer">' +
-          '<div class="inline-law-drawer-head">' +
-          '<span>' + escapeHtml(g.term) + '（' + escapeHtml(g.reading) + '）</span>' +
-          (cat ? '<span class="cat-pill-sm" style="background:' + cat.bgTint + ';color:' + cat.color + '">' + escapeHtml(cat.shortName) + '</span>' : '') +
-          '</div>' +
-          '<p class="inline-law-drawer-body"><strong>' + escapeHtml(g.summary) + '</strong>\n' + escapeHtml(g.detail) + '</p>' +
-          '</div>'
-        );
-      })
-      .join('');
+    function overlaps(s, e) {
+      for (let i = 0; i < spans.length; i++) {
+        if (s < spans[i].end && e > spans[i].start) return true;
+      }
+      return false;
+    }
 
-    return '<div class="inline-law-wrap"><div class="inline-law-chips">' + chips + '</div>' + drawers + '</div>';
+    for (let i = 0; i < matchers.length; i++) {
+      const m = matchers[i];
+      let from = 0;
+      while (from < str.length) {
+        const idx = str.indexOf(m.needle, from);
+        if (idx === -1) break;
+        const end = idx + m.needle.length;
+        if (!overlaps(idx, end)) {
+          spans.push({
+            start: idx,
+            end: end,
+            type: 'term',
+            uid: m.card.id,
+          });
+        }
+        from = end;
+      }
+    }
+
+    if (spans.length === 0) return escapeHtml(str);
+    spans.sort((a, b) => a.start - b.start);
+
+    const openLaws = (state.quiz && state.quiz.openLawKeys) || {};
+    const openTerms = (state.quiz && state.quiz.openGlossaryKeys) || {};
+    let out = '';
+    let pos = 0;
+    for (let i = 0; i < spans.length; i++) {
+      const sp = spans[i];
+      if (sp.start > pos) {
+        out += escapeHtml(str.slice(pos, sp.start));
+      }
+      const rawSlice = str.slice(sp.start, sp.end);
+      const k = keyPrefix + '::' + sp.uid;
+      if (sp.type === 'law') {
+        const isOpen = !!openLaws[k];
+        out +=
+          '<span role="button" tabindex="0" class="inline-law-text' + (isOpen ? ' is-open' : '') + '" data-toggle-inline-law="' + escapeHtml(k) + '">' +
+          escapeHtml(rawSlice) +
+          '</span>';
+      } else {
+        const isOpen = !!openTerms[k];
+        out +=
+          '<span role="button" tabindex="0" class="inline-term-text' + (isOpen ? ' is-open' : '') + '" data-toggle-inline-glossary="' + escapeHtml(k) + '">' +
+          escapeHtml(rawSlice) +
+          '</span>';
+      }
+      pos = sp.end;
+    }
+    if (pos < str.length) {
+      out += escapeHtml(str.slice(pos));
+    }
+    return out;
+  }
+
+  function renderOpenInlineDrawers(keyPrefix) {
+    if (!state.quiz) return '';
+    const openLaws = state.quiz.openLawKeys || {};
+    const openTerms = state.quiz.openGlossaryKeys || {};
+    const prefix = keyPrefix + '::';
+    const parts = [];
+
+    Object.keys(openLaws).forEach((k) => {
+      if (!openLaws[k] || k.indexOf(prefix) !== 0) return;
+      const uid = k.slice(prefix.length);
+      const sep = uid.indexOf(':');
+      if (sep === -1) return;
+      const lawId = uid.slice(0, sep);
+      const artNum = uid.slice(sep + 1);
+      const law = RELATED_LAWS.find((l) => l.lawId === lawId);
+      const art = law && law.articles.find((a) => a.num === artNum);
+      if (!law || !art) return;
+      parts.push(
+        '<div class="inline-law-drawer">' +
+        '<div class="inline-law-drawer-head">' +
+        '<span>' + escapeHtml(law.lawName + ' ' + art.articleTitle + (art.caption ? ' ' + art.caption : '')) + '</span>' +
+        '<div style="display:flex;gap:8px;align-items:center;">' +
+        '<a class="law-egov-link" href="' + escapeHtml(law.eGovUrl) + '" target="_blank" rel="noopener noreferrer">e-Gov ↗</a>' +
+        '<button type="button" class="icon-btn" data-toggle-inline-law="' + escapeHtml(k) + '">✕</button>' +
+        '</div>' +
+        '</div>' +
+        '<p class="inline-law-drawer-body">' + highlightLawKeywords(art.text, law.keywords) + '</p>' +
+        '</div>'
+      );
+    });
+
+    Object.keys(openTerms).forEach((k) => {
+      if (!openTerms[k] || k.indexOf(prefix) !== 0) return;
+      const termId = k.slice(prefix.length);
+      const g = GLOSSARY_CARDS.find((item) => item.id === termId);
+      if (!g) return;
+      const hasBody = (g.text && g.text.trim()) || (g.image && g.image.trim());
+      parts.push(
+        '<div class="inline-glossary-drawer">' +
+        '<div class="inline-law-drawer-head">' +
+        '<span>' + escapeHtml(g.term) + '</span>' +
+        '<div style="display:flex;gap:8px;align-items:center;">' +
+        '<span class="glossary-reading">出現 ' + g.count + '回</span>' +
+        '<button type="button" class="icon-btn" data-toggle-inline-glossary="' + escapeHtml(k) + '">✕</button>' +
+        '</div>' +
+        '</div>' +
+        (hasBody
+          ? (g.text && g.text.trim() ? '<p class="inline-law-drawer-body">' + escapeHtml(g.text) + '</p>' : '') +
+            (g.image && g.image.trim() ? '<img class="glossary-card-img" src="' + escapeHtml(g.image) + '" alt="' + escapeHtml(g.term) + '" />' : '')
+          : '<div class="glossary-empty-note"></div>') +
+        '</div>'
+      );
+    });
+
+    if (parts.length === 0) return '';
+    return '<div class="inline-cards-stack">' + parts.join('') + '</div>';
   }
 
   function getAllQuestions() {
@@ -888,42 +982,29 @@
   }
 
   function renderGlossary() {
-    const pills =
-      '<button type="button" class="filter-pill ' + (state.glossaryFilter === 'all' ? 'active' : '') + '" data-glossary-filter="all">すべて</button>' +
-      CATEGORIES.map(
-        (c) =>
-          '<button type="button" class="filter-pill ' +
-          (state.glossaryFilter === c.id ? 'active' : '') +
-          '" data-glossary-filter="' +
-          c.id +
-          '">' +
-          escapeHtml(c.shortName) +
-          '</button>'
-      ).join('');
-
     const q = state.glossarySearch.trim().toLowerCase();
-    const filtered = GLOSSARY_TERMS.filter((g) => {
-      if (state.glossaryFilter !== 'all' && g.category !== state.glossaryFilter) return false;
+    const filtered = GLOSSARY_CARDS.filter((g) => {
       if (!q) return true;
       return (
         g.term.toLowerCase().includes(q) ||
-        g.reading.toLowerCase().includes(q) ||
-        g.summary.toLowerCase().includes(q) ||
-        g.detail.toLowerCase().includes(q)
+        (g.text && g.text.toLowerCase().includes(q)) ||
+        (Array.isArray(g.aliases) && g.aliases.some((a) => a.toLowerCase().includes(q)))
       );
     });
 
     const cards = filtered
       .map((g) => {
-        const cat = CATEGORY_MAP[g.category];
+        const hasBody = (g.text && g.text.trim()) || (g.image && g.image.trim());
         return (
           '<div class="glossary-card">' +
           '<div class="glossary-card-top">' +
-          '<div><h3>' + escapeHtml(g.term) + '</h3><span class="glossary-reading">' + escapeHtml(g.reading) + '</span></div>' +
-          (cat ? '<span class="cat-pill-sm" style="background:' + cat.bgTint + ';color:' + cat.color + '">' + escapeHtml(cat.shortName) + '</span>' : '') +
+          '<div><h3>' + escapeHtml(g.term) + '</h3></div>' +
+          '<span class="glossary-reading">出現 ' + g.count + '回</span>' +
           '</div>' +
-          '<p class="glossary-summary">' + escapeHtml(g.summary) + '</p>' +
-          '<p class="glossary-detail">' + escapeHtml(g.detail) + '</p>' +
+          (hasBody
+            ? (g.text && g.text.trim() ? '<p class="glossary-detail">' + escapeHtml(g.text) + '</p>' : '') +
+              (g.image && g.image.trim() ? '<img class="glossary-card-img" src="' + escapeHtml(g.image) + '" alt="' + escapeHtml(g.term) + '" />' : '')
+            : '<div class="glossary-empty-note"></div>') +
           '</div>'
         );
       })
@@ -931,12 +1012,11 @@
 
     return (
       '<section class="panel">' +
-      '<h2>試験重要 用語集（全 ' + GLOSSARY_TERMS.length + ' 語）</h2>' +
-      '<p class="panel-sub">問題や解説に登場した用語は、その場でタップして意味を確認することもできます。</p>' +
+      '<h2>試験重要 用語カード（全 ' + GLOSSARY_CARDS.length + ' 語）</h2>' +
+      '<p class="panel-sub">問題や解説で太字になっている用語をタップすると、下に用語カードが表示されます（<code>glossary_cards.json</code> でテキスト・画像を設定可能）。</p>' +
       '<div class="manager-filters" style="margin-top:12px;">' +
-      '<div class="search-box"><input type="text" id="glossary-search-input" value="' + escapeHtml(state.glossarySearch) + '" placeholder="用語・読み・キーワードで検索..." /></div>' +
+      '<div class="search-box"><input type="text" id="glossary-search-input" value="' + escapeHtml(state.glossarySearch) + '" placeholder="用語・キーワードで検索..." /></div>' +
       '</div>' +
-      '<div class="filter-pills">' + pills + '</div>' +
       '<div class="glossary-grid">' + (cards || '<p class="panel-sub">一致する用語はありません。</p>') + '</div>' +
       '</section>'
     );
@@ -1154,7 +1234,7 @@
             '</div></div>' +
             (isExpanded
               ? '<div class="review-item-body">' +
-                '<p class="review-q-text">' + escapeHtml(q.question) + '</p>' +
+                '<p class="review-q-text">' + renderRichText(q.question, 'rev-' + q.id, true) + '</p>' +
                 '<ul class="review-choices">' +
                 q.choices
                   .map((ch, cIdx) => {
@@ -1164,13 +1244,14 @@
                         : cIdx === res.selectedIndex
                           ? 'rev-ch wrong'
                           : 'rev-ch';
-                    return '<li class="' + cls + '"><strong>' + (cIdx + 1) + '.</strong> ' + escapeHtml(ch) + '</li>';
+                    return '<li class="' + cls + '"><strong>' + (cIdx + 1) + '.</strong> ' + renderRichText(ch, 'rev-' + q.id, true) + '</li>';
                   })
                   .join('') +
                 '</ul>' +
                 '<div class="explanation-box">' +
                 '<div class="explanation-header"><span>解説・ポイント</span><span class="ref-pill">' + escapeHtml(q.reference) + '</span></div>' +
-                '<p class="explanation-body">' + escapeHtml(q.explanation) + '</p>' + renderInlineLawSection(q.question + ' ' + q.explanation + ' ' + q.reference, 'study-' + q.id) + renderInlineGlossarySection(q.question + ' ' + q.explanation + ' ' + q.reference, 'study-gl-' + q.id) + renderInlineLawSection(q.question + ' ' + q.explanation + ' ' + q.reference, 'rev-' + q.id) + renderInlineGlossarySection(q.question + ' ' + q.explanation + ' ' + q.reference, 'rev-gl-' + q.id) +
+                '<p class="explanation-body">' + renderRichText(q.explanation, 'rev-' + q.id, true) + '</p>' +
+                renderOpenInlineDrawers('rev-' + q.id) +
                 '</div></div>'
               : '') +
             '</div>'
@@ -1225,7 +1306,7 @@
         return (
           '<button type="button" class="' + cls + '" data-choice="' + idx + '" ' + (!isMock && quiz.submitted ? 'disabled' : '') + '>' +
           '<span class="choice-num">' + (idx + 1) + '</span>' +
-          '<span class="choice-text">' + escapeHtml(ch) + '</span>' +
+          '<span class="choice-text">' + renderRichText(ch, 'choices-' + q.id, !isMock) + '</span>' +
           '</button>'
         );
       })
@@ -1280,7 +1361,8 @@
         '</button></div>' +
         '<div class="explanation-box">' +
         '<div class="explanation-header"><span>解説・ポイント</span><span class="ref-pill">' + escapeHtml(q.reference) + '</span></div>' +
-        '<p class="explanation-body">' + escapeHtml(q.explanation) + '</p>' +
+        '<p class="explanation-body">' + renderRichText(q.explanation, 'exp-' + q.id, true) + '</p>' +
+        renderOpenInlineDrawers('exp-' + q.id) +
         '</div>';
     }
 
@@ -1311,8 +1393,10 @@
       (isBookmarked ? '★ 復習リスト済' : '☆ 要復習') +
       '</button></div></div>' +
       '<h2 class="quiz-title">' + escapeHtml(q.title) + '</h2>' +
-      '<p class="quiz-question-text">' + escapeHtml(q.question) + '</p>' + (!isMock ? renderInlineLawSection(q.question, 'stem-' + q.id) : '') +
+      '<p class="quiz-question-text">' + renderRichText(q.question, 'stem-' + q.id, !isMock) + '</p>' +
+      renderOpenInlineDrawers('stem-' + q.id) +
       '<div class="choices-list">' + choicesHtml + '</div>' +
+      renderOpenInlineDrawers('choices-' + q.id) +
       actionBarHtml +
       '</div></div>'
     );
@@ -1780,7 +1864,9 @@
     }
 
     document.querySelectorAll('[data-toggle-inline-glossary]').forEach((btn) => {
-      btn.onclick = () => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        e.preventDefault();
         if (!state.quiz) return;
         if (!state.quiz.openGlossaryKeys) state.quiz.openGlossaryKeys = {};
         const k = btn.getAttribute('data-toggle-inline-glossary');
@@ -1790,7 +1876,9 @@
     });
 
     document.querySelectorAll('[data-toggle-inline-law]').forEach((btn) => {
-      btn.onclick = () => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        e.preventDefault();
         if (!state.quiz) return;
         if (!state.quiz.openLawKeys) state.quiz.openLawKeys = {};
         const k = btn.getAttribute('data-toggle-inline-law');
@@ -1919,4 +2007,14 @@
   });
 
   render();
+
+  fetch('./glossary_cards.json')
+    .then((res) => (res.ok ? res.json() : null))
+    .then((cards) => {
+      if (Array.isArray(cards) && cards.length > 0) {
+        GLOSSARY_CARDS = cards;
+        render();
+      }
+    })
+    .catch(() => {});
 })();

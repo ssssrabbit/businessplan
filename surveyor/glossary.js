@@ -1,238 +1,600 @@
 (function () {
-  window.GLOSSARY_TERMS = [
-    {
-      id: 'gl-kihon-sokuryo',
-      term: '基本測量',
-      reading: 'きほんそくりょう',
-      aliases: ['基本測量'],
-      category: 'law',
-      summary: 'すべての測量の基礎となる測量で、国土地理院の行うもの（測量法第4条）。',
-      detail: '国土地理院が実施する全国の三角点・水準点・電子基準点などの基幹的な測量。他の公共測量や基本測量以外の測量は、原則としてこの測量成果に基づいて行われる。',
-    },
-    {
-      id: 'gl-kokyo-sokuryo',
-      term: '公共測量',
-      reading: 'こうきょうそくりょう',
-      aliases: ['公共測量'],
-      category: 'law',
-      summary: '基本測量以外の測量で、国又は公共団体が費用の全部・一部を負担又は補助して行う測量（測量法第5条）。',
-      detail: '測量計画機関があらかじめ作業規程を定めて国土交通大臣の承認を受け、実施計画書を国土地理院の長に提出して実施する。局地的・低精度のものは除外される。',
-    },
-    {
-      id: 'gl-sagyo-kitei',
-      term: '作業規程の準則',
-      reading: 'さぎょうきていのじゅんそく',
-      aliases: ['作業規程の準則', '作業規程'],
-      category: 'law',
-      summary: '公共測量の標準的な作業方法・精度基準を定めた国土交通省告示。',
-      detail: '測量計画機関が公共測量の作業規程を定める際のひな形となる基準。近年の改正ではUAV写真点群測量やUAV搭載型レーザ測量・ALBなどの規定も整備されている。',
-    },
-    {
-      id: 'gl-eikyu-hyoshiki',
-      term: '永久標識',
-      reading: 'えいきゅうひょうしき',
-      aliases: ['永久標識', '一時標識', '測量標'],
-      category: 'law',
-      summary: '三角点・水準点・多角点などの恒久的な測量標（測量法第10条・第22条）。',
-      detail: '国土地理院長の承諾なく移転・汚損・効用を害する行為は禁止されており、違反者は2年以下の拘禁刑又は100万円以下の罰金に処せられる。',
-    },
-    {
-      id: 'gl-saikakuchi',
-      term: '最確値',
-      reading: 'さいかくち',
-      aliases: ['最確値'],
-      category: 'calc_error',
-      summary: '観測値から求められる最も確からしい値。同一条件なら算術平均となる。',
-      detail: '重みが異なる複数の観測値がある場合は、重み pᵢ を掛けた加重平均 x₀ ＝ Σ(pᵢxᵢ) / Σpᵢ が最確値となる。',
-    },
-    {
-      id: 'gl-hyojun-hensa',
-      term: '標準偏差',
-      reading: 'ひょうじゅんへんさ',
-      aliases: ['標準偏差', '最確値の標準偏差'],
-      category: 'calc_error',
-      summary: '観測値のばらつきを表す指標。σ ＝ √[Σδ² / (n−1)]。',
-      detail: '1回の観測値の標準偏差 σ に対し、n回観測の平均値（最確値）の標準偏差 σ₀ は σ / √n となり、観測回数が増えるほど小さくなる。',
-    },
-    {
-      id: 'gl-gosa-denpa',
-      term: '誤差伝播の法則',
-      reading: 'ごさでんぱのほうそく',
-      aliases: ['誤差伝播の法則', '誤差伝播'],
-      category: 'calc_error',
-      summary: '独立な観測値の関数 Z＝f(X,Y) の標準偏差を各要素の偏微分と分散から求める法則。',
-      detail: '線形結合 Z＝aX±bY では σ_Z＝√(a²σ_X²＋b²σ_Y²)。和でも差でも分散は足し算になる点が重要。',
-    },
-    {
-      id: 'gl-saisho-jijo',
-      term: '最小二乗法',
-      reading: 'さいしょうじじょうほう',
-      aliases: ['最小二乗法'],
-      category: 'calc_error',
-      summary: '重みと残差の2乗の積の和 Σ(pᵢ·vᵢ²) を最小にして最確値を求める手法。',
-      detail: '偶然誤差のみを対象とする調整法であり、器械定数誤差などの系統誤差は事前に補正しておく必要がある。',
-    },
-    {
-      id: 'gl-hokou-kaku',
-      term: '方向角',
-      reading: 'ほうこうかく',
-      aliases: ['方向角', '方位角'],
-      category: 'calc_error',
-      summary: '座標北（＋X軸）を0°として時計回りに測った角度（0°〜360°）。',
-      detail: '座標増分は ΔX＝s cos T、ΔY＝s sin T。真北を基準とする「方位角」とは子午線収差角（真北方向角）だけ差が生じる。',
-    },
-    {
-      id: 'gl-geoid',
-      term: 'ジオイド高',
-      reading: 'じおいどだか',
-      aliases: ['ジオイド高', 'ジオイド', '楕円体高'],
-      category: 'geodesy',
-      summary: '回転楕円体面からジオイド（平均海面に一致する重力等ポテンシャル面）までの高さ N。',
-      detail: 'GNSSで直接得られる楕円体高 h と、地図等で使う標高 H との間には「標高 H ＝ 楕円体高 h − ジオイド高 N」が成り立つ。',
-    },
-    {
-      id: 'gl-heimen-chokkaku',
-      term: '平面直角座標系',
-      reading: 'へいめんちょっかくざひょうけい',
-      aliases: ['平面直角座標系', 'ガウス・クリュージェル図法', '縮尺係数'],
-      category: 'geodesy',
-      summary: '日本全国を1系〜19系に区分したガウス・クリュージェル図法（正角図法）の座標系。',
-      detail: '座標系原点の縮尺係数は 0.9999。原点から東西に離れるほど縮尺係数は大きくなり、約90km付近で1.0000になる。',
-    },
-    {
-      id: 'gl-denshi-kijunten',
-      term: '電子基準点',
-      reading: 'でんしきじゅんてん',
-      aliases: ['電子基準点'],
-      category: 'geodesy',
-      summary: '国土地理院が全国に設置しているGNSS連続観測点。',
-      detail: '公共測量の既知点として利用できるほか、ネットワーク型RTK法や地殻変動監視・セミ・ダイナミック補正にも活用される。',
-    },
-    {
-      id: 'gl-semi-dynamic',
-      term: 'セミ・ダイナミック補正',
-      reading: 'せみだいなみっくほせい',
-      aliases: ['セミ・ダイナミック補正', 'セミダイナミック補正'],
-      category: 'geodesy',
-      summary: '地殻変動による座標の変化を補正し、基準日（元期）の座標成果に整合させる処理。',
-      detail: '国土地理院が公開する地殻変動補正パラメータを用いて、今期（観測時点）の座標を元期の基準座標へ変換する。',
-    },
-    {
-      id: 'gl-cycle-slip',
-      term: 'サイクルスリップ',
-      reading: 'さいくるすりっぷ',
-      aliases: ['サイクルスリップ'],
-      category: 'geodesy',
-      summary: 'GNSSの搬送波位相観測で電波遮断等により整数値バイアスの連続性が途切れる現象。',
-      detail: 'スタティック法（静止観測）であっても上空視界の遮蔽等で発生し得るため、基線解析ソフトでの検出・修復が必要になる。',
-    },
-    {
-      id: 'gl-multipath',
-      term: 'マルチパス',
-      reading: 'まるちぱす',
-      aliases: ['マルチパス'],
-      category: 'geodesy',
-      summary: 'GNSS電波が周囲の建物や水面で反射して遅延受信されることで生じる誤差。',
-      detail: '電離層遅延と異なり2周波観測でも消去できないため、設置場所の選定やチョークリングアンテナ等で軽減する。',
-    },
-    {
-      id: 'gl-gsd',
-      term: '地上画素寸法（GSD）',
-      reading: 'ちじょうがそすんぽう',
-      aliases: ['地上画素寸法', 'GSD'],
-      category: 'photo_3d',
-      summary: '写真上の1ピクセルが地上で何cm（何m）に相当するかを表す解像度指標。',
-      detail: 'GSD ＝ (素子寸法 d × 対地高度 H) / 焦点距離 f。高度を上げるほどGSDは大きく（粗く）なる。',
-    },
-    {
-      id: 'gl-overlap',
-      term: 'オーバーラップ・サイドラップ',
-      reading: 'おーばーらっぷ・さいどらっぷ',
-      aliases: ['オーバーラップ', 'サイドラップ', '重複度'],
-      category: 'photo_3d',
-      summary: '空中写真・UAV撮影における隣接写真同士の重なり率。',
-      detail: 'UAV写真点群測量の標準重複度は、同一コース内（オーバーラップ）80%以上、隣接コース間（サイドラップ）60%以上。',
-    },
-    {
-      id: 'gl-sfm',
-      term: 'SfM（Structure from Motion）',
-      reading: 'えすえふえむ',
-      aliases: ['SfM', 'Structure from Motion'],
-      category: 'photo_3d',
-      summary: '多視点の重複画像から特徴点を抽出し、カメラ位置姿勢と3次元形状を同時に復元する技術。',
-      detail: '公共測量では任意座標系になるのを防ぐため、標定点（および精度確認用の検証点）を配置して絶対座標を与える。',
-    },
-    {
-      id: 'gl-filtering',
-      term: 'フィルタリング・DEM/DSM',
-      reading: 'ふぃるたりんぐ・でぃーいーえむ',
-      aliases: ['フィルタリング', 'DEM', 'DSM', 'TIN'],
-      category: 'photo_3d',
-      summary: '点群（DSM）から建物や樹木を除去して地盤面（DEM）を抽出する処理。',
-      detail: 'DSMは建物・植生等の表層を含む標高モデル、DEMは地盤面のみの標高モデル。TINは不規則三角形網を表す。',
-    },
-    {
-      id: 'gl-alb',
-      term: '航空レーザ測深（ALB）',
-      reading: 'こうくうれーざそくしん',
-      aliases: ['航空レーザ測深', 'ALB'],
-      category: 'photo_3d',
-      summary: '水中を透過する緑色レーザで水底を、近赤外線レーザで水面を計測する測深技術。',
-      detail: '浅海域や河川の連続的な3次元地形・水深計測に用いられ、通常の航空レーザ（近赤外線のみ）と区別される。',
-    },
-    {
-      id: 'gl-ortho',
-      term: 'オルソ画像',
-      reading: 'おるそがぞう',
-      aliases: ['オルソ画像', '比高歪み'],
-      category: 'photo_3d',
-      summary: '空中写真の中心投影による比高歪みや傾きをDEMで補正し、正射投影に変換した画像。',
-      detail: '地図と同様に正しい位置・縮尺で距離や面積を計測できる。中心投影では高い地物は主点から外側へずれて写る。',
-    },
-    {
-      id: 'gl-voronoi',
-      term: 'ボロノイ分割・空間解析',
-      reading: 'ぼろのいぶんかつ',
-      aliases: ['ボロノイ分割', 'オーバーレイ', 'バッファリング', 'クリギング'],
-      category: 'gis_map',
-      summary: '空間内の母点に対し、最も近い母点ごとに領域を分割するGISの解析手法。',
-      detail: 'このほか、一定距離圏を作る「バッファリング」、複数レイヤを重ねる「オーバーレイ」、地球統計学的補間「クリギング」がある。',
-    },
-    {
-      id: 'gl-kiban',
-      term: '基盤地図情報',
-      reading: 'きばんちずじょうほう',
-      aliases: ['基盤地図情報'],
-      category: 'gis_map',
-      summary: '地理空間情報活用推進基本法に基づき位置の基準となる13項目の基礎空間データ。',
-      detail: '基準点・海岸線・道路縁・建築物の外周線などが含まれ、数値標高モデル（DEM）も提供されている。',
-    },
-    {
-      id: 'gl-clothoid',
-      term: 'クロソイド曲線',
-      reading: 'くろそいどきょくせん',
-      aliases: ['クロソイド', 'クロソイド曲線', '接線角'],
-      category: 'applied',
-      summary: '直線（曲率半径∞）から円曲線（半径R）へ曲率半径が連続的に変化する緩和曲線。',
-      detail: '基本式は A²＝R·L、終点の接線角は τ＝L/(2R) [rad]。対称型では全体の交角 I＝θ＋2τ、総延長＝2L＋Lc。',
-    },
-    {
-      id: 'gl-simple-curve',
-      term: '単曲線（BC・EC・IP）',
-      reading: 'たんきょくせん',
-      aliases: ['単曲線', '接線長', '外矢長', '中央縦距', '偏角法'],
-      category: 'applied',
-      summary: '一定の半径 R で結ばれる円曲線。BC（始点）、EC（終点）、IP（交点）が主要点。',
-      detail: '接線長 TL＝R tan(I/2)、曲線長 CL＝R·I(rad)、外矢長 SL＝IPからMCまで、中央縦距 M＝全弦中点からMCまで。',
-    },
-    {
-      id: 'gl-bar-check',
-      term: 'バーチェック・深浅測量',
-      reading: 'ばーちぇっく',
-      aliases: ['バーチェック', '深浅測量', '水準基標'],
-      category: 'applied',
-      summary: '音響測深機で水深を測る際、測深前後に音響反射板を一定深度に沈めて行う音速度等の点検。',
-      detail: '水温や塩分で音速が変化するため、河川や港湾の深浅測量ではバーチェックによる補正が不可欠。',
-    },
-  ];
+  window.GLOSSARY_CARDS = [
+  {
+    "id": "term_24",
+    "term": "公共測量",
+    "aliases": [],
+    "count": 122,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_25",
+    "term": "作業規程の準則",
+    "aliases": [],
+    "count": 116,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_gnss",
+    "term": "GNSS",
+    "aliases": [
+      "全地球航法衛星システム"
+    ],
+    "count": 27,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_112",
+    "term": "国土地理院",
+    "aliases": [],
+    "count": 26,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_33",
+    "term": "基準点測量",
+    "aliases": [],
+    "count": 25,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_28",
+    "term": "水準測量",
+    "aliases": [],
+    "count": 21,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_2",
+    "term": "トータルステーション",
+    "aliases": [],
+    "count": 18,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_4",
+    "term": "ジオイド",
+    "aliases": [
+      "ジオイド高"
+    ],
+    "count": 15,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_8",
+    "term": "標準偏差",
+    "aliases": [],
+    "count": 14,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_96",
+    "term": "水準点",
+    "aliases": [],
+    "count": 13,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_26",
+    "term": "測量計画機関",
+    "aliases": [],
+    "count": 12,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_uav",
+    "term": "UAV",
+    "aliases": [],
+    "count": 11,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_rtk",
+    "term": "RTK",
+    "aliases": [
+      "RTK法"
+    ],
+    "count": 11,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_23",
+    "term": "基本測量",
+    "aliases": [],
+    "count": 10,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_gps",
+    "term": "GPS",
+    "aliases": [],
+    "count": 10,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_27",
+    "term": "測量作業機関",
+    "aliases": [],
+    "count": 9,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_3",
+    "term": "電子基準点",
+    "aliases": [],
+    "count": 9,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_gis",
+    "term": "GIS",
+    "aliases": [
+      "地理情報システム"
+    ],
+    "count": 9,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_41",
+    "term": "スタティック法",
+    "aliases": [],
+    "count": 8,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_22",
+    "term": "基盤地図情報",
+    "aliases": [],
+    "count": 8,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_5",
+    "term": "楕円体高",
+    "aliases": [],
+    "count": 8,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_110",
+    "term": "測量士",
+    "aliases": [],
+    "count": 8,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_42",
+    "term": "キネマティック法",
+    "aliases": [],
+    "count": 7,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_73",
+    "term": "地上画素寸法",
+    "aliases": [
+      "GSD"
+    ],
+    "count": 7,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_35",
+    "term": "世界測地系",
+    "aliases": [],
+    "count": 7,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_74",
+    "term": "点群データ",
+    "aliases": [],
+    "count": 7,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_78",
+    "term": "数値地形図",
+    "aliases": [],
+    "count": 7,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_rtk_39",
+    "term": "ネットワーク型RTK",
+    "aliases": [],
+    "count": 6,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_76",
+    "term": "航空レーザ測量",
+    "aliases": [],
+    "count": 6,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_9",
+    "term": "誤差伝播",
+    "aliases": [
+      "誤差伝搬"
+    ],
+    "count": 6,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_dsm",
+    "term": "DSM",
+    "aliases": [
+      "数値表層モデル"
+    ],
+    "count": 6,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_105",
+    "term": "標定点",
+    "aliases": [],
+    "count": 6,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_75",
+    "term": "地上レーザスキャナ",
+    "aliases": [],
+    "count": 5,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_34",
+    "term": "平面直角座標系",
+    "aliases": [],
+    "count": 5,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_71",
+    "term": "オルソ画像",
+    "aliases": [
+      "正射投影画像"
+    ],
+    "count": 5,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_itrf",
+    "term": "ITRF",
+    "aliases": [],
+    "count": 5,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_86",
+    "term": "用地測量",
+    "aliases": [],
+    "count": 5,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_dem",
+    "term": "DEM",
+    "aliases": [
+      "数値標高モデル"
+    ],
+    "count": 5,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_89",
+    "term": "方向角",
+    "aliases": [],
+    "count": 5,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_97",
+    "term": "三角点",
+    "aliases": [],
+    "count": 5,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_65",
+    "term": "交角",
+    "aliases": [],
+    "count": 5,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_104",
+    "term": "主点",
+    "aliases": [],
+    "count": 5,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_95",
+    "term": "日本経緯度原点",
+    "aliases": [],
+    "count": 4,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_11",
+    "term": "クロソイド",
+    "aliases": [
+      "クロソイド曲線"
+    ],
+    "count": 4,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_103",
+    "term": "撮影基線",
+    "aliases": [],
+    "count": 4,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_111",
+    "term": "測量士補",
+    "aliases": [],
+    "count": 4,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_50",
+    "term": "偏心点",
+    "aliases": [],
+    "count": 4,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_87",
+    "term": "閉合差",
+    "aliases": [],
+    "count": 4,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_113",
+    "term": "測量標",
+    "aliases": [],
+    "count": 4,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_94",
+    "term": "日本水準原点",
+    "aliases": [],
+    "count": 3,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_61",
+    "term": "正規分布",
+    "aliases": [],
+    "count": 3,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_84",
+    "term": "深浅測量",
+    "aliases": [],
+    "count": 3,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_108",
+    "term": "品質評価",
+    "aliases": [],
+    "count": 3,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_53",
+    "term": "鉛直軸",
+    "aliases": [],
+    "count": 3,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_106",
+    "term": "検証点",
+    "aliases": [],
+    "count": 3,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_99",
+    "term": "厳密水平網平均計算",
+    "aliases": [],
+    "count": 2,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_100",
+    "term": "厳密高低網平均計算",
+    "aliases": [],
+    "count": 2,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_29",
+    "term": "直接水準測量",
+    "aliases": [],
+    "count": 2,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_30",
+    "term": "間接水準測量",
+    "aliases": [],
+    "count": 2,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_67",
+    "term": "空中写真測量",
+    "aliases": [],
+    "count": 2,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_101",
+    "term": "オーバラップ",
+    "aliases": [
+      "オーバーラップ"
+    ],
+    "count": 2,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_6",
+    "term": "準拠楕円体",
+    "aliases": [],
+    "count": 2,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_107",
+    "term": "メタデータ",
+    "aliases": [],
+    "count": 2,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_55",
+    "term": "地球曲率",
+    "aliases": [
+      "球差"
+    ],
+    "count": 2,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_57",
+    "term": "偶然誤差",
+    "aliases": [],
+    "count": 2,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_85",
+    "term": "音響測深",
+    "aliases": [],
+    "count": 2,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_10",
+    "term": "最確値",
+    "aliases": [],
+    "count": 2,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_13",
+    "term": "単曲線",
+    "aliases": [],
+    "count": 2,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_alb",
+    "term": "ALB",
+    "aliases": [
+      "航空レーザ測深"
+    ],
+    "count": 2,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_vrs",
+    "term": "VRS",
+    "aliases": [],
+    "count": 2,
+    "text": "",
+    "image": ""
+  },
+  {
+    "id": "term_utm",
+    "term": "UTM",
+    "aliases": [
+      "ユニバーサル横メルカトル"
+    ],
+    "count": 2,
+    "text": "",
+    "image": ""
+  }
+];
 })();

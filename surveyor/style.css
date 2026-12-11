@@ -2223,3 +2223,62 @@ textarea {
   font-size: 0.82rem;
   color: var(--text-muted);
 }
+
+.inline-term-text {
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline dotted rgba(13, 148, 136, 0.65);
+  text-underline-offset: 3px;
+  border-radius: 3px;
+  padding: 0 2px;
+  transition: background-color 0.15s ease;
+}
+
+.inline-term-text:hover,
+.inline-term-text.is-open {
+  background: rgba(13, 148, 136, 0.12);
+}
+
+.inline-law-text {
+  font-weight: 700;
+  color: #dc2626;
+  cursor: pointer;
+  text-decoration: underline dotted rgba(220, 38, 38, 0.7);
+  text-underline-offset: 3px;
+  border-radius: 3px;
+  padding: 0 2px;
+  transition: background-color 0.15s ease;
+}
+
+.inline-law-text:hover,
+.inline-law-text.is-open {
+  background: rgba(220, 38, 38, 0.1);
+}
+
+.inline-cards-stack {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.glossary-card-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-top: 8px;
+  border: 1px solid var(--border);
+}
+
+.glossary-empty-note {
+  margin: 6px 0 0;
+  padding: 14px 12px;
+  border-radius: 6px;
+  border: 1px dashed #99f6e4;
+  background: #ffffff;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  min-height: 52px;
+}

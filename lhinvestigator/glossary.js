@@ -6,7 +6,9 @@
     "aliases": [],
     "count": 100,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_6",
@@ -14,7 +16,9 @@
     "aliases": [],
     "count": 58,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_3",
@@ -22,7 +26,9 @@
     "aliases": [],
     "count": 43,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_0",
@@ -30,7 +36,9 @@
     "aliases": [],
     "count": 36,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_25",
@@ -38,7 +46,9 @@
     "aliases": [],
     "count": 34,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Condominium building cross-section showing exclusive units (senyu-bubun), common areas (kyoyo-bubun) like hallways/stairs, and integrated site right (shikichiken)"
   },
   {
     "id": "term_5",
@@ -46,7 +56,9 @@
     "aliases": [],
     "count": 29,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_26",
@@ -54,7 +66,9 @@
     "aliases": [],
     "count": 23,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Whole condominium building schematic showing multiple exclusive units inside one structural building on a registered land parcel"
   },
   {
     "id": "term_87",
@@ -62,7 +76,9 @@
     "aliases": [],
     "count": 23,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_94",
@@ -70,7 +86,9 @@
     "aliases": [],
     "count": 17,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_59",
@@ -78,7 +96,9 @@
     "aliases": [],
     "count": 16,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_12",
@@ -88,7 +108,9 @@
     ],
     "count": 16,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Land parcel subdivision diagram: one large parcel A split into two parcels A-1 and A-2 with new boundary line"
   },
   {
     "id": "term_51",
@@ -96,7 +118,9 @@
     "aliases": [],
     "count": 15,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_32",
@@ -104,7 +128,9 @@
     "aliases": [],
     "count": 13,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_36",
@@ -112,7 +138,9 @@
     "aliases": [],
     "count": 13,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Floor area measurement comparison diagram: wall-centerline method (hekishin) measuring from center of walls vs inner-wall method (uchinori) measuring inside wall surfaces"
   },
   {
     "id": "term_86",
@@ -120,7 +148,9 @@
     "aliases": [],
     "count": 13,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_7",
@@ -128,7 +158,9 @@
     "aliases": [],
     "count": 13,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Land parcel boundary diagram comparing public-law parcel boundary (hikkai) fixed by registration vs private-law ownership boundary"
   },
   {
     "id": "term_13",
@@ -138,7 +170,9 @@
     ],
     "count": 13,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Land parcel consolidation diagram: two adjacent parcels 1 and 2 merged into one single parcel"
   },
   {
     "id": "term_46",
@@ -146,7 +180,9 @@
     "aliases": [],
     "count": 12,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_8",
@@ -154,7 +190,9 @@
     "aliases": [],
     "count": 11,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_28",
@@ -162,7 +200,9 @@
     "aliases": [],
     "count": 11,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Condominium cross-section highlighting common areas: entrance hall, staircase, elevator shaft, and structural walls"
   },
   {
     "id": "term_50",
@@ -170,7 +210,9 @@
     "aliases": [],
     "count": 11,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_1",
@@ -178,7 +220,9 @@
     "aliases": [],
     "count": 8,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_21",
@@ -186,7 +230,9 @@
     "aliases": [],
     "count": 8,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Technical parcel survey map (chiseki sokuryozu) layout showing boundary coordinate points, side lengths, north arrow, and area table"
   },
   {
     "id": "term_19",
@@ -196,7 +242,9 @@
     ],
     "count": 8,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_52",
@@ -204,7 +252,9 @@
     "aliases": [],
     "count": 8,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_60",
@@ -212,7 +262,9 @@
     "aliases": [],
     "count": 6,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_24",
@@ -220,7 +272,9 @@
     "aliases": [],
     "count": 6,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Floor plan diagram (kakkai heimenzu) showing 1F and 2F room outlines, wall dimensions, and floor area calculation"
   },
   {
     "id": "term_14",
@@ -230,7 +284,9 @@
     ],
     "count": 6,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_17",
@@ -240,7 +296,9 @@
     ],
     "count": 6,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_23",
@@ -248,7 +306,9 @@
     "aliases": [],
     "count": 6,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Building location diagram (tatemono zumen) showing parcel boundary lines, building footprint, distances to boundaries, and north arrow"
   },
   {
     "id": "term_93",
@@ -256,7 +316,9 @@
     "aliases": [],
     "count": 6,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Passage easement schematic between two adjacent land parcels connecting to a public road"
   },
   {
     "id": "term_18",
@@ -266,7 +328,9 @@
     ],
     "count": 6,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_38",
@@ -274,7 +338,9 @@
     "aliases": [],
     "count": 6,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_49",
@@ -282,7 +348,9 @@
     "aliases": [],
     "count": 5,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_58",
@@ -290,7 +358,9 @@
     "aliases": [],
     "count": 5,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Site plan showing main residential building and detached accessory building (garage/shed) on the same land parcel"
   },
   {
     "id": "term_27",
@@ -298,7 +368,9 @@
     "aliases": [],
     "count": 5,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Building floor plan highlighting one exclusive condominium unit inside a multi-unit building"
   },
   {
     "id": "term_75",
@@ -306,7 +378,9 @@
     "aliases": [],
     "count": 4,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_67",
@@ -314,7 +388,9 @@
     "aliases": [],
     "count": 4,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_90",
@@ -322,7 +398,9 @@
     "aliases": [],
     "count": 4,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_100",
@@ -330,7 +408,9 @@
     "aliases": [],
     "count": 4,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_76",
@@ -338,7 +418,9 @@
     "aliases": [],
     "count": 3,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_9",
@@ -346,7 +428,9 @@
     "aliases": [],
     "count": 3,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_31",
@@ -354,7 +438,9 @@
     "aliases": [],
     "count": 3,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_53",
@@ -362,7 +448,9 @@
     "aliases": [],
     "count": 3,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_65",
@@ -370,7 +458,9 @@
     "aliases": [],
     "count": 3,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_70",
@@ -380,7 +470,9 @@
     ],
     "count": 3,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_91",
@@ -388,7 +480,9 @@
     "aliases": [],
     "count": 3,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Servient and dominant land diagram: road, servient land (shoekichi) with shaded right-of-way passage strip, and landlocked dominant land (yoekichi)"
   },
   {
     "id": "term_101",
@@ -396,7 +490,9 @@
     "aliases": [],
     "count": 3,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_22",
@@ -404,7 +500,9 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_16",
@@ -414,7 +512,9 @@
     ],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_20",
@@ -424,7 +524,9 @@
     ],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_44",
@@ -432,7 +534,9 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_66",
@@ -440,7 +544,9 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_89",
@@ -448,7 +554,9 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_56",
@@ -456,7 +564,9 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_92",
@@ -464,7 +574,9 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Easement diagram showing dominant land (yoekichi) gaining access to public road across servient land (shoekichi)"
   },
   {
     "id": "term_96",
@@ -472,7 +584,9 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_98",
@@ -480,7 +594,9 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   }
 ];
 })();

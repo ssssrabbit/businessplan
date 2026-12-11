@@ -6,7 +6,9 @@
     "aliases": [],
     "count": 122,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_25",
@@ -14,7 +16,9 @@
     "aliases": [],
     "count": 116,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_gnss",
@@ -24,7 +28,9 @@
     ],
     "count": 27,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_112",
@@ -32,7 +38,9 @@
     "aliases": [],
     "count": 26,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_33",
@@ -40,7 +48,9 @@
     "aliases": [],
     "count": 25,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_28",
@@ -48,7 +58,9 @@
     "aliases": [],
     "count": 21,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Direct leveling schematic: leveling instrument in center between two leveling staffs, horizontal line of sight, backsight BS and foresight FS readings showing elevation difference"
   },
   {
     "id": "term_2",
@@ -56,7 +68,9 @@
     "aliases": [],
     "count": 18,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_4",
@@ -66,7 +80,9 @@
     ],
     "count": 15,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Cross-section diagram showing three curved surfaces from bottom to top: Reference Ellipsoid, Geoid, and Earth Terrain surface, with vertical arrows for Ellipsoidal Height H_e, Geoid Height N, and Orthometric Height H"
   },
   {
     "id": "term_8",
@@ -74,7 +90,9 @@
     "aliases": [],
     "count": 14,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_96",
@@ -82,7 +100,9 @@
     "aliases": [],
     "count": 13,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_26",
@@ -90,7 +110,9 @@
     "aliases": [],
     "count": 12,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_uav",
@@ -98,7 +120,9 @@
     "aliases": [],
     "count": 11,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_rtk",
@@ -108,7 +132,9 @@
     ],
     "count": 11,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_23",
@@ -116,7 +142,9 @@
     "aliases": [],
     "count": 10,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_gps",
@@ -124,7 +152,9 @@
     "aliases": [],
     "count": 10,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_27",
@@ -132,7 +162,9 @@
     "aliases": [],
     "count": 9,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_3",
@@ -140,7 +172,9 @@
     "aliases": [],
     "count": 9,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_gis",
@@ -150,7 +184,9 @@
     ],
     "count": 9,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_41",
@@ -158,7 +194,9 @@
     "aliases": [],
     "count": 8,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_22",
@@ -166,7 +204,9 @@
     "aliases": [],
     "count": 8,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_5",
@@ -174,7 +214,9 @@
     "aliases": [],
     "count": 8,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Vertical cross-section diagram of Ellipsoidal Height vs Geoid Height vs Orthometric Height above reference ellipsoid and geoid"
   },
   {
     "id": "term_110",
@@ -182,7 +224,9 @@
     "aliases": [],
     "count": 8,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_42",
@@ -190,7 +234,9 @@
     "aliases": [],
     "count": 7,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_73",
@@ -200,7 +246,9 @@
     ],
     "count": 7,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_35",
@@ -208,7 +256,9 @@
     "aliases": [],
     "count": 7,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "3D Earth sphere with geocentric XYZ coordinate axes: origin at Earth center, Z-axis pointing to North Pole, X-axis pointing to intersection of Greenwich Prime Meridian and Equator, Y-axis pointing 90 degrees East"
   },
   {
     "id": "term_74",
@@ -216,7 +266,9 @@
     "aliases": [],
     "count": 7,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_78",
@@ -224,7 +276,9 @@
     "aliases": [],
     "count": 7,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_rtk_39",
@@ -232,7 +286,9 @@
     "aliases": [],
     "count": 6,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_76",
@@ -240,7 +296,9 @@
     "aliases": [],
     "count": 6,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_9",
@@ -250,7 +308,9 @@
     ],
     "count": 6,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_dsm",
@@ -260,7 +320,9 @@
     ],
     "count": 6,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Cross-section comparison of DSM (Digital Surface Model tracing tops of buildings and trees) vs DEM (Digital Elevation Model tracing bare ground)"
   },
   {
     "id": "term_105",
@@ -268,7 +330,9 @@
     "aliases": [],
     "count": 6,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_75",
@@ -276,7 +340,9 @@
     "aliases": [],
     "count": 5,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_34",
@@ -284,7 +350,9 @@
     "aliases": [],
     "count": 5,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Plane rectangular coordinate system in Japan: +X axis pointing North, +Y axis pointing East, clockwise azimuth angle from +X axis"
   },
   {
     "id": "term_71",
@@ -294,7 +362,9 @@
     ],
     "count": 5,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Comparison diagram: central perspective aerial photo showing building radial lean vs orthographic orthoimage with buildings upright"
   },
   {
     "id": "term_itrf",
@@ -302,7 +372,9 @@
     "aliases": [],
     "count": 5,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_86",
@@ -310,7 +382,9 @@
     "aliases": [],
     "count": 5,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_dem",
@@ -320,7 +394,9 @@
     ],
     "count": 5,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Cross-section comparison of bare-earth DEM grid surface versus buildings and vegetation above ground"
   },
   {
     "id": "term_89",
@@ -328,7 +404,9 @@
     "aliases": [],
     "count": 5,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "2D coordinate plane showing grid north (+X axis) and clockwise direction angle alpha to a survey line from point A to point B"
   },
   {
     "id": "term_97",
@@ -336,7 +414,9 @@
     "aliases": [],
     "count": 5,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_65",
@@ -344,7 +424,9 @@
     "aliases": [],
     "count": 5,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_104",
@@ -352,7 +434,9 @@
     "aliases": [],
     "count": 5,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Camera projection geometry: optical axis from perspective center perpendicular to image plane meeting at principal point"
   },
   {
     "id": "term_95",
@@ -360,7 +444,9 @@
     "aliases": [],
     "count": 4,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_11",
@@ -370,7 +456,9 @@
     ],
     "count": 4,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Clothoid transition curve diagram: straight road smoothly transitioning through clothoid spiral with gradually decreasing radius into circular arc"
   },
   {
     "id": "term_103",
@@ -378,7 +466,9 @@
     "aliases": [],
     "count": 4,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Aerial photogrammetry geometry: two consecutive camera stations separated by air base B at flying height H above ground, showing stereo overlap"
   },
   {
     "id": "term_111",
@@ -386,7 +476,9 @@
     "aliases": [],
     "count": 4,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_50",
@@ -394,7 +486,9 @@
     "aliases": [],
     "count": 4,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Eccentric station survey geometry: main station, eccentric point, eccentric distance e, eccentric angle, and target point forming triangle"
   },
   {
     "id": "term_87",
@@ -402,7 +496,9 @@
     "aliases": [],
     "count": 4,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_113",
@@ -410,7 +506,9 @@
     "aliases": [],
     "count": 4,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_94",
@@ -418,7 +516,9 @@
     "aliases": [],
     "count": 3,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_61",
@@ -426,7 +526,9 @@
     "aliases": [],
     "count": 3,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Normal distribution bell curve diagram with mean mu at center and shaded bands for +/-1 sigma (68.3%), +/-2 sigma (95.5%), +/-3 sigma (99.7%)"
   },
   {
     "id": "term_84",
@@ -434,7 +536,9 @@
     "aliases": [],
     "count": 3,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_108",
@@ -442,7 +546,9 @@
     "aliases": [],
     "count": 3,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_53",
@@ -450,7 +556,9 @@
     "aliases": [],
     "count": 3,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Total station three perpendicular axes diagram: vertical axis V, horizontal trunnion axis H, and telescope line of sight collimation axis"
   },
   {
     "id": "term_106",
@@ -458,7 +566,9 @@
     "aliases": [],
     "count": 3,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_99",
@@ -466,7 +576,9 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_100",
@@ -474,7 +586,9 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_29",
@@ -482,7 +596,9 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Direct leveling schematic: level instrument with horizontal sightline between backsight rod and foresight rod"
   },
   {
     "id": "term_30",
@@ -490,7 +606,9 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Indirect trigonometric leveling schematic: total station measuring slope distance S and vertical angle alpha to target prism, showing height difference delta H = S * sin(alpha)"
   },
   {
     "id": "term_67",
@@ -498,7 +616,9 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_101",
@@ -508,7 +628,9 @@
     ],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Aerial photography overlap diagram: 60 percent forward overlap along flight line and 30 percent sidelap between adjacent flight strips"
   },
   {
     "id": "term_6",
@@ -516,7 +638,9 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Earth cross-section comparing flattened reference ellipsoid with semi-major axis a and semi-minor axis b against irregular geoid surface"
   },
   {
     "id": "term_107",
@@ -524,7 +648,9 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_55",
@@ -534,7 +660,9 @@
     ],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Earth curvature and atmospheric refraction diagram: curved Earth surface dropping below horizontal tangent line, showing curvature correction and refraction bending"
   },
   {
     "id": "term_57",
@@ -542,7 +670,9 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_85",
@@ -550,7 +680,9 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Hydrographic echo sounding schematic: survey vessel emitting acoustic beam cone to seabed, measuring water depth from travel time"
   },
   {
     "id": "term_10",
@@ -558,7 +690,9 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_13",
@@ -566,7 +700,9 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Simple circular curve geometry diagram: intersection point IP, intersection angle I, tangent length TL, external distance SL, middle ordinate M, radius R, BC and EC points"
   },
   {
     "id": "term_alb",
@@ -576,7 +712,9 @@
     ],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Airborne LiDAR Bathymetry (ALB) schematic: aircraft emitting green laser penetrating water surface to seabed and infrared laser reflecting off water surface"
   },
   {
     "id": "term_vrs",
@@ -584,7 +722,9 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_utm",
@@ -594,7 +734,9 @@
     ],
     "count": 2,
     "text": "",
-    "image": ""
+    "image": "",
+    "needsDiagram": true,
+    "diagramPrompt": "Universal Transverse Mercator (UTM) projection diagram: Earth globe wrapped in transverse cylinder divided into 6-degree longitude zones"
   }
 ];
 })();

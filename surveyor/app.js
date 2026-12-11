@@ -204,8 +204,8 @@
     if (spans.length === 0) return escapeHtml(str);
     spans.sort((a, b) => a.start - b.start);
 
-    const openLaws = (state.quiz && state.quiz.openLawKeys) || {};
-    const openTerms = (state.quiz && state.quiz.openGlossaryKeys) || {};
+    const activeLawKey = (state.quiz && state.quiz.activeLawKey) || null;
+    const activeGlossaryKey = (state.quiz && state.quiz.activeGlossaryKey) || null;
     let out = '';
     let pos = 0;
     for (let i = 0; i < spans.length; i++) {
@@ -216,13 +216,13 @@
       const rawSlice = str.slice(sp.start, sp.end);
       const k = keyPrefix + '::' + sp.uid;
       if (sp.type === 'law') {
-        const isOpen = !!openLaws[k];
+        const isOpen = activeLawKey === k;
         out +=
           '<span role="button" tabindex="0" class="inline-law-text' + (isOpen ? ' is-open' : '') + '" data-toggle-inline-law="' + escapeHtml(k) + '">' +
           escapeHtml(rawSlice) +
           '</span>';
       } else {
-        const isOpen = !!openTerms[k];
+        const isOpen = activeGlossaryKey === k;
         out +=
           '<span role="button" tabindex="0" class="inline-term-text' + (isOpen ? ' is-open' : '') + '" data-toggle-inline-glossary="' + escapeHtml(k) + '">' +
           escapeHtml(rawSlice) +
@@ -238,57 +238,58 @@
 
   function renderOpenInlineDrawers(keyPrefix) {
     if (!state.quiz) return '';
-    const openLaws = state.quiz.openLawKeys || {};
-    const openTerms = state.quiz.openGlossaryKeys || {};
     const prefix = keyPrefix + '::';
     const parts = [];
 
-    Object.keys(openLaws).forEach((k) => {
-      if (!openLaws[k] || k.indexOf(prefix) !== 0) return;
-      const uid = k.slice(prefix.length);
+    const lawKey = state.quiz.activeLawKey;
+    if (lawKey && lawKey.indexOf(prefix) === 0) {
+      const uid = lawKey.slice(prefix.length);
       const sep = uid.indexOf(':');
-      if (sep === -1) return;
-      const lawId = uid.slice(0, sep);
-      const artNum = uid.slice(sep + 1);
-      const law = RELATED_LAWS.find((l) => l.lawId === lawId);
-      const art = law && law.articles.find((a) => a.num === artNum);
-      if (!law || !art) return;
-      parts.push(
-        '<div class="inline-law-drawer">' +
-        '<div class="inline-law-drawer-head">' +
-        '<span>' + escapeHtml(law.lawName + ' ' + art.articleTitle + (art.caption ? ' ' + art.caption : '')) + '</span>' +
-        '<div style="display:flex;gap:8px;align-items:center;">' +
-        '<a class="law-egov-link" href="' + escapeHtml(law.eGovUrl) + '" target="_blank" rel="noopener noreferrer">e-Gov ↗</a>' +
-        '<button type="button" class="icon-btn" data-toggle-inline-law="' + escapeHtml(k) + '">✕</button>' +
-        '</div>' +
-        '</div>' +
-        '<p class="inline-law-drawer-body">' + highlightLawKeywords(art.text, law.keywords) + '</p>' +
-        '</div>'
-      );
-    });
+      if (sep !== -1) {
+        const lawId = uid.slice(0, sep);
+        const artNum = uid.slice(sep + 1);
+        const law = RELATED_LAWS.find((l) => l.lawId === lawId);
+        const art = law && law.articles.find((a) => a.num === artNum);
+        if (law && art) {
+          parts.push(
+            '<div class="inline-law-drawer">' +
+            '<div class="inline-law-drawer-head">' +
+            '<span>' + escapeHtml(law.lawName + ' ' + art.articleTitle + (art.caption ? ' ' + art.caption : '')) + '</span>' +
+            '<div style="display:flex;gap:8px;align-items:center;">' +
+            '<a class="law-egov-link" href="' + escapeHtml(law.eGovUrl) + '" target="_blank" rel="noopener noreferrer">e-Gov ↗</a>' +
+            '<button type="button" class="icon-btn" data-close-inline-law="1">✕</button>' +
+            '</div>' +
+            '</div>' +
+            '<p class="inline-law-drawer-body">' + highlightLawKeywords(art.text, law.keywords) + '</p>' +
+            '</div>'
+          );
+        }
+      }
+    }
 
-    Object.keys(openTerms).forEach((k) => {
-      if (!openTerms[k] || k.indexOf(prefix) !== 0) return;
-      const termId = k.slice(prefix.length);
+    const glKey = state.quiz.activeGlossaryKey;
+    if (glKey && glKey.indexOf(prefix) === 0) {
+      const termId = glKey.slice(prefix.length);
       const g = GLOSSARY_CARDS.find((item) => item.id === termId);
-      if (!g) return;
-      const hasBody = (g.text && g.text.trim()) || (g.image && g.image.trim());
-      parts.push(
-        '<div class="inline-glossary-drawer">' +
-        '<div class="inline-law-drawer-head">' +
-        '<span>' + escapeHtml(g.term) + '</span>' +
-        '<div style="display:flex;gap:8px;align-items:center;">' +
-        '<span class="glossary-reading">出現 ' + g.count + '回</span>' +
-        '<button type="button" class="icon-btn" data-toggle-inline-glossary="' + escapeHtml(k) + '">✕</button>' +
-        '</div>' +
-        '</div>' +
-        (hasBody
-          ? (g.text && g.text.trim() ? '<p class="inline-law-drawer-body">' + escapeHtml(g.text) + '</p>' : '') +
-            (g.image && g.image.trim() ? '<img class="glossary-card-img" src="' + escapeHtml(g.image) + '" alt="' + escapeHtml(g.term) + '" />' : '')
-          : '<div class="glossary-empty-note"></div>') +
-        '</div>'
-      );
-    });
+      if (g) {
+        const hasBody = (g.text && g.text.trim()) || (g.image && g.image.trim());
+        parts.push(
+          '<div class="inline-glossary-drawer">' +
+          '<div class="inline-law-drawer-head">' +
+          '<span>' + escapeHtml(g.term) + '</span>' +
+          '<div style="display:flex;gap:8px;align-items:center;">' +
+          '<span class="glossary-reading">出現 ' + g.count + '回</span>' +
+          '<button type="button" class="icon-btn" data-close-inline-glossary="1">✕</button>' +
+          '</div>' +
+          '</div>' +
+          (hasBody
+            ? (g.text && g.text.trim() ? '<p class="inline-law-drawer-body">' + escapeHtml(g.text) + '</p>' : '') +
+              (g.image && g.image.trim() ? '<img class="glossary-card-img" src="' + escapeHtml(g.image) + '" alt="' + escapeHtml(g.term) + '" />' : '')
+            : '<div class="glossary-empty-note"></div>') +
+          '</div>'
+        );
+      }
+    }
 
     if (parts.length === 0) return '';
     return '<div class="inline-cards-stack">' + parts.join('') + '</div>';
@@ -1861,9 +1862,18 @@
         e.stopPropagation();
         e.preventDefault();
         if (!state.quiz) return;
-        if (!state.quiz.openGlossaryKeys) state.quiz.openGlossaryKeys = {};
         const k = btn.getAttribute('data-toggle-inline-glossary');
-        state.quiz.openGlossaryKeys[k] = !state.quiz.openGlossaryKeys[k];
+        state.quiz.activeGlossaryKey = k;
+        render();
+      };
+    });
+
+    document.querySelectorAll('[data-close-inline-glossary]').forEach((btn) => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        if (!state.quiz) return;
+        state.quiz.activeGlossaryKey = null;
         render();
       };
     });
@@ -1873,9 +1883,18 @@
         e.stopPropagation();
         e.preventDefault();
         if (!state.quiz) return;
-        if (!state.quiz.openLawKeys) state.quiz.openLawKeys = {};
         const k = btn.getAttribute('data-toggle-inline-law');
-        state.quiz.openLawKeys[k] = !state.quiz.openLawKeys[k];
+        state.quiz.activeLawKey = k;
+        render();
+      };
+    });
+
+    document.querySelectorAll('[data-close-inline-law]').forEach((btn) => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        if (!state.quiz) return;
+        state.quiz.activeLawKey = null;
         render();
       };
     });

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="オーバラップとサイドラップ">
+  <defs>
+    <marker id="ar-bk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#1e293b"/>
+    </marker>
+    <marker id="ar-bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="ar-rd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="ar-gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#16a34a"/>
+    </marker>
+    <marker id="ar-tl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="ar-am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif; }
+    .t { font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .l { font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .s { font-size: 11.5px; fill: #475569; }
+  </style>
+  <rect x="1" y="1" width="638" height="378" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="24" y="34" class="t">オーバラップとサイドラップ</text>
+
+  <!-- Course 1 -->
+  <rect x="85" y="78" width="210" height="125" fill="#dbeafe" fill-opacity="0.55" stroke="#2563eb" stroke-width="2"/>
+  <rect x="175" y="78" width="210" height="125" fill="#bfdbfe" fill-opacity="0.55" stroke="#2563eb" stroke-width="2"/>
+  <!-- Course 2 -->
+  <rect x="85" y="168" width="210" height="125" fill="#ccfbf1" fill-opacity="0.5" stroke="#0d9488" stroke-width="2"/>
+  <rect x="175" y="168" width="210" height="125" fill="#99f6e4" fill-opacity="0.4" stroke="#0d9488" stroke-width="2"/>
+  <!-- Labels -->
+  <line x1="175" y1="62" x2="295" y2="62" stroke="#dc2626" stroke-width="2.4" marker-start="url(#ar-rd)" marker-end="url(#ar-rd)"/>
+  <text x="235" y="54" text-anchor="middle" class="l" fill="#dc2626">オーバラップ（約60%）</text>
+  <line x1="415" y1="168" x2="415" y2="203" stroke="#0d9488" stroke-width="2.4" marker-start="url(#ar-tl)" marker-end="url(#ar-tl)"/>
+  <text x="428" y="191" class="l" fill="#0d9488">サイドラップ（約30%）</text>
+  <text x="490" y="130" class="s" fill="#2563eb">← コース1（進行方向）</text>
+  <text x="490" y="250" class="s" fill="#0d9488">← コース2（隣接コース）</text>
+  <text x="320" y="346" text-anchor="middle" class="s">連続写真・隣接コースの重複により立体視（ステレオ）を実現</text>
+
+</svg>

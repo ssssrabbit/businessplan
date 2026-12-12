@@ -58,7 +58,7 @@
     "aliases": [],
     "count": 21,
     "text": "",
-    "image": "",
+    "image": "./svg/term_28.svg",
     "needsDiagram": true,
     "diagramPrompt": "Direct leveling schematic: leveling instrument in center between two leveling staffs, horizontal line of sight, backsight BS and foresight FS readings showing elevation difference"
   },
@@ -214,7 +214,7 @@
     "aliases": [],
     "count": 8,
     "text": "",
-    "image": "",
+    "image": "./svg/term_5.svg",
     "needsDiagram": true,
     "diagramPrompt": "Vertical cross-section diagram of Ellipsoidal Height vs Geoid Height vs Orthometric Height above reference ellipsoid and geoid"
   },
@@ -256,7 +256,7 @@
     "aliases": [],
     "count": 7,
     "text": "",
-    "image": "",
+    "image": "./svg/term_35.svg",
     "needsDiagram": true,
     "diagramPrompt": "3D Earth sphere with geocentric XYZ coordinate axes: origin at Earth center, Z-axis pointing to North Pole, X-axis pointing to intersection of Greenwich Prime Meridian and Equator, Y-axis pointing 90 degrees East"
   },
@@ -320,7 +320,7 @@
     ],
     "count": 6,
     "text": "",
-    "image": "",
+    "image": "./svg/term_dsm.svg",
     "needsDiagram": true,
     "diagramPrompt": "Cross-section comparison of DSM (Digital Surface Model tracing tops of buildings and trees) vs DEM (Digital Elevation Model tracing bare ground)"
   },
@@ -350,7 +350,7 @@
     "aliases": [],
     "count": 5,
     "text": "",
-    "image": "",
+    "image": "./svg/term_34.svg",
     "needsDiagram": true,
     "diagramPrompt": "Plane rectangular coordinate system in Japan: +X axis pointing North, +Y axis pointing East, clockwise azimuth angle from +X axis"
   },
@@ -362,7 +362,7 @@
     ],
     "count": 5,
     "text": "",
-    "image": "",
+    "image": "./svg/term_71.svg",
     "needsDiagram": true,
     "diagramPrompt": "Comparison diagram: central perspective aerial photo showing building radial lean vs orthographic orthoimage with buildings upright"
   },
@@ -394,7 +394,7 @@
     ],
     "count": 5,
     "text": "",
-    "image": "",
+    "image": "./svg/term_dem.svg",
     "needsDiagram": true,
     "diagramPrompt": "Cross-section comparison of bare-earth DEM grid surface versus buildings and vegetation above ground"
   },
@@ -404,7 +404,7 @@
     "aliases": [],
     "count": 5,
     "text": "",
-    "image": "",
+    "image": "./svg/term_89.svg",
     "needsDiagram": true,
     "diagramPrompt": "2D coordinate plane showing grid north (+X axis) and clockwise direction angle alpha to a survey line from point A to point B"
   },
@@ -434,7 +434,7 @@
     "aliases": [],
     "count": 5,
     "text": "",
-    "image": "",
+    "image": "./svg/term_104.svg",
     "needsDiagram": true,
     "diagramPrompt": "Camera projection geometry: optical axis from perspective center perpendicular to image plane meeting at principal point"
   },
@@ -456,7 +456,7 @@
     ],
     "count": 4,
     "text": "",
-    "image": "",
+    "image": "./svg/term_11.svg",
     "needsDiagram": true,
     "diagramPrompt": "Clothoid transition curve diagram: straight road smoothly transitioning through clothoid spiral with gradually decreasing radius into circular arc"
   },
@@ -466,7 +466,7 @@
     "aliases": [],
     "count": 4,
     "text": "",
-    "image": "",
+    "image": "./svg/term_103.svg",
     "needsDiagram": true,
     "diagramPrompt": "Aerial photogrammetry geometry: two consecutive camera stations separated by air base B at flying height H above ground, showing stereo overlap"
   },
@@ -486,7 +486,7 @@
     "aliases": [],
     "count": 4,
     "text": "",
-    "image": "",
+    "image": "./svg/term_50.svg",
     "needsDiagram": true,
     "diagramPrompt": "Eccentric station survey geometry: main station, eccentric point, eccentric distance e, eccentric angle, and target point forming triangle"
   },
@@ -526,7 +526,7 @@
     "aliases": [],
     "count": 3,
     "text": "",
-    "image": "",
+    "image": "./svg/term_61.svg",
     "needsDiagram": true,
     "diagramPrompt": "Normal distribution bell curve diagram with mean mu at center and shaded bands for +/-1 sigma (68.3%), +/-2 sigma (95.5%), +/-3 sigma (99.7%)"
   },
@@ -556,7 +556,7 @@
     "aliases": [],
     "count": 3,
     "text": "",
-    "image": "",
+    "image": "./svg/term_53.svg",
     "needsDiagram": true,
     "diagramPrompt": "Total station three perpendicular axes diagram: vertical axis V, horizontal trunnion axis H, and telescope line of sight collimation axis"
   },
@@ -596,7 +596,7 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": "",
+    "image": "./svg/term_29.svg",
     "needsDiagram": true,
     "diagramPrompt": "Direct leveling schematic: level instrument with horizontal sightline between backsight rod and foresight rod"
   },
@@ -606,7 +606,7 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": "",
+    "image": "./svg/term_30.svg",
     "needsDiagram": true,
     "diagramPrompt": "Indirect trigonometric leveling schematic: total station measuring slope distance S and vertical angle alpha to target prism, showing height difference delta H = S * sin(alpha)"
   },
@@ -628,7 +628,7 @@
     ],
     "count": 2,
     "text": "",
-    "image": "",
+    "image": "./svg/term_101.svg",
     "needsDiagram": true,
     "diagramPrompt": "Aerial photography overlap diagram: 60 percent forward overlap along flight line and 30 percent sidelap between adjacent flight strips"
   },
@@ -638,7 +638,7 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": "",
+    "image": "./svg/term_6.svg",
     "needsDiagram": true,
     "diagramPrompt": "Earth cross-section comparing flattened reference ellipsoid with semi-major axis a and semi-minor axis b against irregular geoid surface"
   },
@@ -660,7 +660,7 @@
     ],
     "count": 2,
     "text": "",
-    "image": "",
+    "image": "./svg/term_55.svg",
     "needsDiagram": true,
     "diagramPrompt": "Earth curvature and atmospheric refraction diagram: curved Earth surface dropping below horizontal tangent line, showing curvature correction and refraction bending"
   },
@@ -680,7 +680,7 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": "",
+    "image": "./svg/term_85.svg",
     "needsDiagram": true,
     "diagramPrompt": "Hydrographic echo sounding schematic: survey vessel emitting acoustic beam cone to seabed, measuring water depth from travel time"
   },
@@ -700,7 +700,7 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": "",
+    "image": "./svg/term_13.svg",
     "needsDiagram": true,
     "diagramPrompt": "Simple circular curve geometry diagram: intersection point IP, intersection angle I, tangent length TL, external distance SL, middle ordinate M, radius R, BC and EC points"
   },
@@ -712,7 +712,7 @@
     ],
     "count": 2,
     "text": "",
-    "image": "",
+    "image": "./svg/term_alb.svg",
     "needsDiagram": true,
     "diagramPrompt": "Airborne LiDAR Bathymetry (ALB) schematic: aircraft emitting green laser penetrating water surface to seabed and infrared laser reflecting off water surface"
   },
@@ -734,7 +734,7 @@
     ],
     "count": 2,
     "text": "",
-    "image": "",
+    "image": "./svg/term_utm.svg",
     "needsDiagram": true,
     "diagramPrompt": "Universal Transverse Mercator (UTM) projection diagram: Earth globe wrapped in transverse cylinder divided into 6-degree longitude zones"
   }

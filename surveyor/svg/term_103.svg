@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="撮影基線 B と撮影高度 H">
+  <defs>
+    <marker id="ar-bk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#1e293b"/>
+    </marker>
+    <marker id="ar-bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="ar-rd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="ar-gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#16a34a"/>
+    </marker>
+    <marker id="ar-tl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="ar-am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif; }
+    .t { font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .l { font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .s { font-size: 11.5px; fill: #475569; }
+  </style>
+  <rect x="1" y="1" width="638" height="378" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="24" y="34" class="t">撮影基線 B と撮影高度 H</text>
+
+  <line x1="60" y1="300" x2="580" y2="300" stroke="#334155" stroke-width="2.4"/>
+  <!-- Camera 1 & 2 -->
+  <circle cx="200" cy="100" r="8" fill="#2563eb"/>
+  <text x="200" y="84" text-anchor="middle" class="l" fill="#2563eb">投影中心 O₁</text>
+  <circle cx="420" cy="100" r="8" fill="#2563eb"/>
+  <text x="420" y="84" text-anchor="middle" class="l" fill="#2563eb">投影中心 O₂</text>
+  <!-- Air base B -->
+  <line x1="208" y1="100" x2="412" y2="100" stroke="#dc2626" stroke-width="2.8" marker-start="url(#ar-rd)" marker-end="url(#ar-rd)"/>
+  <text x="310" y="90" text-anchor="middle" class="l" fill="#dc2626">撮影基線 B</text>
+  <!-- Rays -->
+  <line x1="200" y1="108" x2="80" y2="300" stroke="#93c5fd" stroke-width="1.6"/>
+  <line x1="200" y1="108" x2="360" y2="300" stroke="#93c5fd" stroke-width="1.6"/>
+  <line x1="420" y1="108" x2="260" y2="300" stroke="#5eead4" stroke-width="1.6"/>
+  <line x1="420" y1="108" x2="550" y2="300" stroke="#5eead4" stroke-width="1.6"/>
+  <!-- Height H -->
+  <line x1="560" y1="100" x2="560" y2="300" stroke="#16a34a" stroke-width="2.4" marker-start="url(#ar-gr)" marker-end="url(#ar-gr)"/>
+  <text x="572" y="206" class="l" fill="#16a34a">H</text>
+  <text x="310" y="328" text-anchor="middle" class="s">重複撮影範囲（ステレオ領域）</text>
+
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="平面直角座標系（X北・Y東）">
+  <defs>
+    <marker id="ar-bk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#1e293b"/>
+    </marker>
+    <marker id="ar-bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="ar-rd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="ar-gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#16a34a"/>
+    </marker>
+    <marker id="ar-tl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="ar-am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif; }
+    .t { font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .l { font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .s { font-size: 11.5px; fill: #475569; }
+  </style>
+  <rect x="1" y="1" width="638" height="378" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="24" y="34" class="t">平面直角座標系（X北・Y東）</text>
+
+  <line x1="120" y1="210" x2="510" y2="210" stroke="#16a34a" stroke-width="2.4" marker-end="url(#ar-gr)"/>
+  <line x1="310" y1="325" x2="310" y2="68" stroke="#dc2626" stroke-width="2.4" marker-end="url(#ar-rd)"/>
+  <circle cx="310" cy="210" r="4.5" fill="#0f172a"/>
+  <text x="322" y="78" class="l" fill="#dc2626">+X（真北）</text>
+  <text x="518" y="215" class="l" fill="#16a34a">+Y（東）</text>
+  <text x="296" y="228" text-anchor="end" class="s">原点 O</text>
+  <!-- Sample line and clockwise angle -->
+  <line x1="310" y1="210" x2="425" y2="112" stroke="#2563eb" stroke-width="2.6"/>
+  <circle cx="425" cy="112" r="5" fill="#2563eb"/>
+  <text x="436" y="114" class="l" fill="#2563eb">P (X, Y)</text>
+  <path d="M 310 158 A 52 52 0 0 1 349 176" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#ar-am)"/>
+  <text x="348" y="152" class="l" fill="#d97706">時計回り θ</text>
+  <text x="320" y="352" text-anchor="middle" class="s">北方向が +X、東方向が +Y（数学のXYとは逆配置）</text>
+
+</svg>

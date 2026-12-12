@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="DSM（数値表層モデル）">
+  <defs>
+    <marker id="ar-bk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#1e293b"/>
+    </marker>
+    <marker id="ar-bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="ar-rd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="ar-gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#16a34a"/>
+    </marker>
+    <marker id="ar-tl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="ar-am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif; }
+    .t { font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .l { font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .s { font-size: 11.5px; fill: #475569; }
+  </style>
+  <rect x="1" y="1" width="638" height="378" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="24" y="34" class="t">DSM（数値表層モデル）</text>
+
+  <!-- Ground -->
+  <path d="M 60 280 L 180 275 L 280 260 L 420 265 L 580 270 L 580 310 L 60 310 Z" fill="#e2e8f0"/>
+  <!-- Building & tree -->
+  <rect x="150" y="175" width="90" height="100" fill="#cbd5e1" stroke="#475569" stroke-width="1.8"/>
+  <rect x="300" y="140" width="100" height="122" fill="#cbd5e1" stroke="#475569" stroke-width="1.8"/>
+  <circle cx="495" cy="195" r="36" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.8"/>
+  <rect x="490" y="231" width="10" height="36" fill="#92400e"/>
+  <!-- DSM surface line -->
+  <path d="M 60 280 L 150 275 L 150 175 L 240 175 L 240 265 L 300 260 L 300 140 L 400 140 L 400 265 L 460 266 Q 495 152 532 268 L 580 270"
+        fill="none" stroke="#dc2626" stroke-width="3.2"/>
+  <text x="350" y="122" text-anchor="middle" class="l" fill="#dc2626">DSM（建物・樹木の上面を含む）</text>
+  <text x="320" y="346" text-anchor="middle" class="s">地物（建物・植生）を含めた表層の高さを表すモデル</text>
+
+</svg>

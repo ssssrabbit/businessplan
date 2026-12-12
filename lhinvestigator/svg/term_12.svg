@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="分筆（1筆 → 複数筆）">
+  <defs>
+    <marker id="ar-bk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#1e293b"/>
+    </marker>
+    <marker id="ar-bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="ar-rd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="ar-gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#16a34a"/>
+    </marker>
+    <marker id="ar-tl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="ar-am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif; }
+    .t { font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .l { font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .s { font-size: 11.5px; fill: #475569; }
+  </style>
+  <rect x="1" y="1" width="638" height="378" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="24" y="34" class="t">分筆（1筆 → 複数筆）</text>
+
+  <rect x="65" y="115" width="175" height="150" fill="#e0f2fe" stroke="#2563eb" stroke-width="2.4"/>
+  <text x="152" y="196" text-anchor="middle" class="l" fill="#2563eb">10番</text>
+  <line x1="270" y1="190" x2="340" y2="190" stroke="#0f172a" stroke-width="3" marker-end="url(#ar-bk)"/>
+  <rect x="370" y="115" width="100" height="150" fill="#dcfce7" stroke="#16a34a" stroke-width="2.4"/>
+  <text x="420" y="196" text-anchor="middle" class="l" fill="#16a34a">10番1</text>
+  <rect x="470" y="115" width="100" height="150" fill="#fef3c7" stroke="#d97706" stroke-width="2.4"/>
+  <text x="520" y="196" text-anchor="middle" class="l" fill="#d97706">10番2</text>
+  <line x1="470" y1="100" x2="470" y2="280" stroke="#dc2626" stroke-width="3"/>
+  <text x="320" y="340" text-anchor="middle" class="s">1筆の土地を2筆以上に分割する登記</text>
+
+</svg>

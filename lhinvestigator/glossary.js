@@ -46,7 +46,7 @@
     "aliases": [],
     "count": 34,
     "text": "",
-    "image": "",
+    "image": "./svg/term_25.svg",
     "needsDiagram": true,
     "diagramPrompt": "Condominium building cross-section showing exclusive units (senyu-bubun), common areas (kyoyo-bubun) like hallways/stairs, and integrated site right (shikichiken)"
   },
@@ -66,7 +66,7 @@
     "aliases": [],
     "count": 23,
     "text": "",
-    "image": "",
+    "image": "./svg/term_26.svg",
     "needsDiagram": true,
     "diagramPrompt": "Whole condominium building schematic showing multiple exclusive units inside one structural building on a registered land parcel"
   },
@@ -108,7 +108,7 @@
     ],
     "count": 16,
     "text": "",
-    "image": "",
+    "image": "./svg/term_12.svg",
     "needsDiagram": true,
     "diagramPrompt": "Land parcel subdivision diagram: one large parcel A split into two parcels A-1 and A-2 with new boundary line"
   },
@@ -138,7 +138,7 @@
     "aliases": [],
     "count": 13,
     "text": "",
-    "image": "",
+    "image": "./svg/term_36.svg",
     "needsDiagram": true,
     "diagramPrompt": "Floor area measurement comparison diagram: wall-centerline method (hekishin) measuring from center of walls vs inner-wall method (uchinori) measuring inside wall surfaces"
   },
@@ -158,7 +158,7 @@
     "aliases": [],
     "count": 13,
     "text": "",
-    "image": "",
+    "image": "./svg/term_7.svg",
     "needsDiagram": true,
     "diagramPrompt": "Land parcel boundary diagram comparing public-law parcel boundary (hikkai) fixed by registration vs private-law ownership boundary"
   },
@@ -170,7 +170,7 @@
     ],
     "count": 13,
     "text": "",
-    "image": "",
+    "image": "./svg/term_13.svg",
     "needsDiagram": true,
     "diagramPrompt": "Land parcel consolidation diagram: two adjacent parcels 1 and 2 merged into one single parcel"
   },
@@ -200,7 +200,7 @@
     "aliases": [],
     "count": 11,
     "text": "",
-    "image": "",
+    "image": "./svg/term_28.svg",
     "needsDiagram": true,
     "diagramPrompt": "Condominium cross-section highlighting common areas: entrance hall, staircase, elevator shaft, and structural walls"
   },
@@ -230,7 +230,7 @@
     "aliases": [],
     "count": 8,
     "text": "",
-    "image": "",
+    "image": "./svg/term_21.svg",
     "needsDiagram": true,
     "diagramPrompt": "Technical parcel survey map (chiseki sokuryozu) layout showing boundary coordinate points, side lengths, north arrow, and area table"
   },
@@ -272,7 +272,7 @@
     "aliases": [],
     "count": 6,
     "text": "",
-    "image": "",
+    "image": "./svg/term_24.svg",
     "needsDiagram": true,
     "diagramPrompt": "Floor plan diagram (kakkai heimenzu) showing 1F and 2F room outlines, wall dimensions, and floor area calculation"
   },
@@ -306,7 +306,7 @@
     "aliases": [],
     "count": 6,
     "text": "",
-    "image": "",
+    "image": "./svg/term_23.svg",
     "needsDiagram": true,
     "diagramPrompt": "Building location diagram (tatemono zumen) showing parcel boundary lines, building footprint, distances to boundaries, and north arrow"
   },
@@ -316,7 +316,7 @@
     "aliases": [],
     "count": 6,
     "text": "",
-    "image": "",
+    "image": "./svg/term_93.svg",
     "needsDiagram": true,
     "diagramPrompt": "Passage easement schematic between two adjacent land parcels connecting to a public road"
   },
@@ -358,7 +358,7 @@
     "aliases": [],
     "count": 5,
     "text": "",
-    "image": "",
+    "image": "./svg/term_58.svg",
     "needsDiagram": true,
     "diagramPrompt": "Site plan showing main residential building and detached accessory building (garage/shed) on the same land parcel"
   },
@@ -368,7 +368,7 @@
     "aliases": [],
     "count": 5,
     "text": "",
-    "image": "",
+    "image": "./svg/term_27.svg",
     "needsDiagram": true,
     "diagramPrompt": "Building floor plan highlighting one exclusive condominium unit inside a multi-unit building"
   },
@@ -480,7 +480,7 @@
     "aliases": [],
     "count": 3,
     "text": "",
-    "image": "",
+    "image": "./svg/term_91.svg",
     "needsDiagram": true,
     "diagramPrompt": "Servient and dominant land diagram: road, servient land (shoekichi) with shaded right-of-way passage strip, and landlocked dominant land (yoekichi)"
   },
@@ -574,7 +574,7 @@
     "aliases": [],
     "count": 2,
     "text": "",
-    "image": "",
+    "image": "./svg/term_92.svg",
     "needsDiagram": true,
     "diagramPrompt": "Easement diagram showing dominant land (yoekichi) gaining access to public road across servient land (shoekichi)"
   },

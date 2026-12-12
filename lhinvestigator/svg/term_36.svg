@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="床面積（壁芯 vs 内法）">
+  <defs>
+    <marker id="ar-bk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#1e293b"/>
+    </marker>
+    <marker id="ar-bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="ar-rd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="ar-gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#16a34a"/>
+    </marker>
+    <marker id="ar-tl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="ar-am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif; }
+    .t { font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .l { font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .s { font-size: 11.5px; fill: #475569; }
+  </style>
+  <rect x="1" y="1" width="638" height="378" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="24" y="34" class="t">床面積（壁芯 vs 内法）</text>
+
+  <!-- Left: Hekishin -->
+  <text x="170" y="72" text-anchor="middle" class="l" fill="#2563eb">壁芯計算（非区分建物）</text>
+  <rect x="85" y="110" width="170" height="140" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+  <rect x="111" y="136" width="118" height="88" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+  <rect x="98" y="123" width="144" height="114" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="6 3"/>
+  <text x="170" y="290" text-anchor="middle" class="s" fill="#2563eb">壁の中心線で囲まれた面積</text>
+  <!-- Right: Uchinori -->
+  <text x="470" y="72" text-anchor="middle" class="l" fill="#dc2626">内法計算（区分建物）</text>
+  <rect x="385" y="110" width="170" height="140" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+  <rect x="411" y="136" width="118" height="88" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+  <text x="470" y="290" text-anchor="middle" class="s" fill="#dc2626">壁の内側の線で囲まれた面積</text>
+  <text x="320" y="346" text-anchor="middle" class="s">区分建物の専有部分は壁芯ではなく「内法」で登記</text>
+
+</svg>

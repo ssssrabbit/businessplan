@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="トータルステーションの3軸">
+  <defs>
+    <marker id="ar-bk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#1e293b"/>
+    </marker>
+    <marker id="ar-bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="ar-rd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="ar-gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#16a34a"/>
+    </marker>
+    <marker id="ar-tl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="ar-am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif; }
+    .t { font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .l { font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .s { font-size: 11.5px; fill: #475569; }
+  </style>
+  <rect x="1" y="1" width="638" height="378" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="24" y="34" class="t">トータルステーションの3軸</text>
+
+  <!-- Vertical Axis -->
+  <line x1="320" y1="60" x2="320" y2="310" stroke="#dc2626" stroke-width="2.8" marker-start="url(#ar-rd)" marker-end="url(#ar-rd)"/>
+  <text x="334" y="74" class="l" fill="#dc2626">鉛直軸（V）</text>
+  <!-- Horizontal Axis -->
+  <line x1="145" y1="190" x2="495" y2="190" stroke="#2563eb" stroke-width="2.8" marker-start="url(#ar-bl)" marker-end="url(#ar-bl)"/>
+  <text x="502" y="195" class="l" fill="#2563eb">水平軸（H）</text>
+  <!-- Collimation Axis -->
+  <line x1="210" y1="265" x2="430" y2="115" stroke="#16a34a" stroke-width="2.8" marker-start="url(#ar-gr)" marker-end="url(#ar-gr)"/>
+  <text x="438" y="114" class="l" fill="#16a34a">視準軸（C）</text>
+  <!-- Center symbol -->
+  <circle cx="320" cy="190" r="18" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <circle cx="320" cy="190" r="4.5" fill="#0f172a"/>
+  <text x="320" y="348" text-anchor="middle" class="s">鉛直軸 ⊥ 水平軸 ⊥ 視準軸（3軸が1点で直交）</text>
+
+</svg>

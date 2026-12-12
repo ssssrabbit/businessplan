@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lhinvestigator-pwa-v8';
+const CACHE_NAME = 'lhinvestigator-pwa-v9';
 const ASSETS = [
   './',
   './index.html',
@@ -15,6 +15,21 @@ const ASSETS = [
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
   './icons/icon.svg',
+  './svg/term_12.svg',
+  './svg/term_13.svg',
+  './svg/term_21.svg',
+  './svg/term_23.svg',
+  './svg/term_24.svg',
+  './svg/term_25.svg',
+  './svg/term_26.svg',
+  './svg/term_27.svg',
+  './svg/term_28.svg',
+  './svg/term_36.svg',
+  './svg/term_58.svg',
+  './svg/term_7.svg',
+  './svg/term_91.svg',
+  './svg/term_92.svg',
+  './svg/term_93.svg',
 ];
 
 self.addEventListener('install', (event) => {

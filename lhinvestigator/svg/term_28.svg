@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="共用部分">
+  <defs>
+    <marker id="ar-bk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#1e293b"/>
+    </marker>
+    <marker id="ar-bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="ar-rd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="ar-gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#16a34a"/>
+    </marker>
+    <marker id="ar-tl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="ar-am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif; }
+    .t { font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .l { font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .s { font-size: 11.5px; fill: #475569; }
+  </style>
+  <rect x="1" y="1" width="638" height="378" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="24" y="34" class="t">共用部分</text>
+
+  <rect x="150" y="85" width="340" height="205" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <rect x="170" y="105" width="110" height="110" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="360" y="105" width="110" height="110" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <!-- Highlighted common areas -->
+  <rect x="280" y="105" width="80" height="110" fill="#99f6e4" stroke="#0d9488" stroke-width="2.6"/>
+  <text x="320" y="165" text-anchor="middle" class="l" fill="#0f766e">階段/EV</text>
+  <rect x="170" y="215" width="300" height="55" fill="#99f6e4" stroke="#0d9488" stroke-width="2.6"/>
+  <text x="320" y="248" text-anchor="middle" class="l" fill="#0f766e">エントランス・共用廊下</text>
+  <text x="320" y="340" text-anchor="middle" class="s">専有部分以外の建物部分（廊下・階段・外壁など）</text>
+
+</svg>

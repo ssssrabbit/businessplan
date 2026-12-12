@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="音響測深">
+  <defs>
+    <marker id="ar-bk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#1e293b"/>
+    </marker>
+    <marker id="ar-bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="ar-rd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="ar-gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#16a34a"/>
+    </marker>
+    <marker id="ar-tl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="ar-am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif; }
+    .t { font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .l { font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .s { font-size: 11.5px; fill: #475569; }
+  </style>
+  <rect x="1" y="1" width="638" height="378" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="24" y="34" class="t">音響測深</text>
+
+  <!-- Water surface -->
+  <line x1="50" y1="145" x2="590" y2="145" stroke="#0284c7" stroke-width="2.4"/>
+  <!-- Boat -->
+  <polygon points="260,120 380,120 360,145 280,145" fill="#334155"/>
+  <!-- Seabed -->
+  <path d="M 50 285 Q 200 265 320 290 T 590 275" fill="none" stroke="#64748b" stroke-width="2.6"/>
+  <!-- Sound beam -->
+  <polygon points="320,145 255,277 385,286" fill="#bae6fd" fill-opacity="0.45" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <line x1="320" y1="150" x2="320" y2="286" stroke="#dc2626" stroke-width="2.2" marker-start="url(#ar-rd)" marker-end="url(#ar-rd)"/>
+  <text x="332" y="220" class="l" fill="#dc2626">水深 D = v·t / 2</text>
+  <text x="320" y="346" text-anchor="middle" class="s">音波の往復時間 t と音速 v から水深を算出</text>
+
+</svg>

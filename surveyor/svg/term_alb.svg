@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="ALB（航空レーザ測深）">
+  <defs>
+    <marker id="ar-bk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#1e293b"/>
+    </marker>
+    <marker id="ar-bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="ar-rd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#dc2626"/>
+    </marker>
+    <marker id="ar-gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#16a34a"/>
+    </marker>
+    <marker id="ar-tl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="ar-am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 Z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif; }
+    .t { font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .l { font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .s { font-size: 11.5px; fill: #475569; }
+  </style>
+  <rect x="1" y="1" width="638" height="378" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="24" y="34" class="t">ALB（航空レーザ測深）</text>
+
+  <!-- Plane -->
+  <path d="M 270 88 L 350 88 L 370 100 L 260 100 Z" fill="#334155"/>
+  <text x="320" y="76" text-anchor="middle" class="l">航空機</text>
+  <!-- Water surface -->
+  <line x1="60" y1="190" x2="580" y2="190" stroke="#0284c7" stroke-width="2.4"/>
+  <!-- Seabed -->
+  <path d="M 60 290 Q 250 275 380 295 T 580 270" fill="none" stroke="#64748b" stroke-width="2.6"/>
+  <!-- Red/IR laser (surface) -->
+  <line x1="295" y1="100" x2="225" y2="188" stroke="#dc2626" stroke-width="2.6" marker-end="url(#ar-rd)"/>
+  <text x="215" y="142" text-anchor="end" class="l" fill="#dc2626">近赤外レーザ（水面反射）</text>
+  <!-- Green laser (seabed) -->
+  <line x1="335" y1="100" x2="405" y2="288" stroke="#16a34a" stroke-width="2.6" marker-end="url(#ar-gr)"/>
+  <text x="415" y="242" class="l" fill="#16a34a">グリーンレーザ（海底反射）</text>
+  <text x="320" y="346" text-anchor="middle" class="s">水面と海底の両方を同時計測（浅海域・河川）</text>
+
+</svg>

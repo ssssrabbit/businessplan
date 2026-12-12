@@ -80,7 +80,7 @@
     ],
     "count": 15,
     "text": "",
-    "image": "",
+    "image": "./svg/term_4.svg",
     "needsDiagram": true,
     "diagramPrompt": "Cross-section diagram showing three curved surfaces from bottom to top: Reference Ellipsoid, Geoid, and Earth Terrain surface, with vertical arrows for Ellipsoidal Height H_e, Geoid Height N, and Orthometric Height H"
   },

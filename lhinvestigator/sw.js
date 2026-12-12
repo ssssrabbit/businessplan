@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lhinvestigator-pwa-v7';
+const CACHE_NAME = 'lhinvestigator-pwa-v8';
 const ASSETS = [
   './',
   './index.html',

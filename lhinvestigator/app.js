@@ -53,7 +53,7 @@
       .map((k) => escapeHtml(k).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
     if (sorted.length === 0) return html;
     const re = new RegExp('(' + sorted.join('|') + ')', 'g');
-    return html.replace(re, '<strong class="law-kw"></strong>');
+    return html.replace(re, '<strong class="law-kw">$1</strong>');
   }
 
   function shuffleArray(arr) {

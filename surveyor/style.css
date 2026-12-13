@@ -2263,13 +2263,61 @@ textarea {
   gap: 8px;
 }
 
+.glossary-img-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+  margin-top: 8px;
+  border-radius: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+
 .glossary-card-img {
   display: block;
-  max-width: 100%;
+  width: calc(100% * var(--font-scale, 1));
+  max-width: none;
   height: auto;
   border-radius: 8px;
-  margin-top: 8px;
   border: 1px solid var(--border);
+}
+
+.font-size-controls {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.font-size-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-right: 2px;
+  white-space: nowrap;
+}
+
+.font-size-btn {
+  padding: 4px 7px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.2;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.font-size-btn.active {
+  background: var(--primary, #2563eb);
+  border-color: var(--primary, #2563eb);
+  color: #ffffff;
+}
+
+.header-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
 }
 
 .glossary-empty-note {

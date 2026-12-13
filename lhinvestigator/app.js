@@ -7,8 +7,33 @@
   let GLOSSARY_CARDS = window.GLOSSARY_CARDS || [];
   const Storage = window.ExamStorage;
 
+  const FONT_SCALE_KEY = 'lhinvestigator_font_scale_v1';
+  const FONT_SCALES = [
+    { label: '小', value: 0.85 },
+    { label: '中', value: 1 },
+    { label: '大', value: 1.15 },
+    { label: '特大', value: 1.3 },
+  ];
+
+  function loadFontScale() {
+    try {
+      const v = parseFloat(localStorage.getItem(FONT_SCALE_KEY) || '1');
+      if (FONT_SCALES.some((s) => s.value === v)) return v;
+    } catch (_) {}
+    return 1;
+  }
+
+  function applyFontScale(val) {
+    document.documentElement.style.fontSize = (16 * val) + 'px';
+    document.documentElement.style.setProperty('--font-scale', String(val));
+    try {
+      localStorage.setItem(FONT_SCALE_KEY, String(val));
+    } catch (_) {}
+  }
+
   const state = {
     store: Storage.loadStore(),
+    fontScale: loadFontScale(),
     activeTab: 'dashboard', // 'dashboard' | 'study' | 'reference' | 'manage'
     // Study launcher filters
     studySource: 'all', // 'all' | 'past' | 'predicted'
@@ -308,7 +333,7 @@
           '</div>' +
           (hasBody
             ? (g.text && g.text.trim() ? '<p class="inline-law-drawer-body">' + escapeHtml(g.text) + '</p>' : '') +
-              (g.image && g.image.trim() ? '<img class="glossary-card-img" src="' + escapeHtml(g.image) + '" alt="' + escapeHtml(g.term) + '" />' : '')
+              (g.image && g.image.trim() ? '<div class="glossary-img-wrap"><img class="glossary-card-img" src="' + escapeHtml(g.image) + '" alt="' + escapeHtml(g.term) + '" /></div>' : '')
             : '<div class="glossary-empty-note"></div>') +
           '</div>'
         );
@@ -692,11 +717,24 @@
         '<button type="button" class="nav-btn ' + (state.activeTab === 'manage' ? 'active' : '') + '" data-nav="manage">問題管理</button>' +
         '</nav>';
 
+    const fontScaleHtml =
+      '<div class="font-size-controls" aria-label="文字・図のサイズ">' +
+      FONT_SCALES.map(
+        (s) =>
+          '<button type="button" class="font-size-btn ' + (state.fontScale === s.value ? 'active' : '') + '" data-font-scale="' + s.value + '">' +
+          escapeHtml(s.label) +
+          '</button>'
+      ).join('') +
+      '</div>';
+
     return (
       '<header class="app-header"><div class="header-inner">' +
+      '<div class="header-brand-row">' +
       '<div class="brand" id="brand-home">' +
       '<div class="brand-icon">調</div>' +
       '<div><h1>土地家屋調査士試験 対策トレーナー</h1><p>学習モード（即時解説）・模擬試験（20問）・localStorage成長記録</p></div>' +
+      '</div>' +
+      fontScaleHtml +
       '</div>' +
       navHtml +
       '</div></header>'
@@ -1028,7 +1066,7 @@
           '</div>' +
           (hasBody
             ? (g.text && g.text.trim() ? '<p class="glossary-detail">' + escapeHtml(g.text) + '</p>' : '') +
-              (g.image && g.image.trim() ? '<img class="glossary-card-img" src="' + escapeHtml(g.image) + '" alt="' + escapeHtml(g.term) + '" />' : '')
+              (g.image && g.image.trim() ? '<div class="glossary-img-wrap"><img class="glossary-card-img" src="' + escapeHtml(g.image) + '" alt="' + escapeHtml(g.term) + '" /></div>' : '')
             : '<div class="glossary-empty-note"></div>') +
           '</div>'
         );
@@ -1888,6 +1926,16 @@
       };
     }
 
+    document.querySelectorAll('[data-font-scale]').forEach((btn) => {
+      btn.onclick = () => {
+        const val = parseFloat(btn.getAttribute('data-font-scale'));
+        if (!Number.isFinite(val)) return;
+        state.fontScale = val;
+        applyFontScale(val);
+        render();
+      };
+    });
+
     document.querySelectorAll('[data-toggle-inline-glossary]').forEach((btn) => {
       btn.onclick = (e) => {
         e.stopPropagation();
@@ -2049,6 +2097,7 @@
     }
   });
 
+  applyFontScale(state.fontScale);
   render();
 
   fetch('./glossary_cards.json')

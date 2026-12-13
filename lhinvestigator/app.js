@@ -251,6 +251,29 @@
         const law = RELATED_LAWS.find((l) => l.lawId === lawId);
         const art = law && law.articles.find((a) => a.num === artNum);
         if (law && art) {
+          let prevArtHtml = '';
+          if (art.text && art.text.indexOf('前条') !== -1) {
+            const s = String(art.num);
+            let prevNum = null;
+            if (s.indexOf('_') !== -1) {
+              const p = s.split('_');
+              const b = Number(p[0]);
+              const sub = Number(p[1]);
+              prevNum = sub > 2 ? b + '_' + (sub - 1) : String(b);
+            } else {
+              prevNum = String(Number(s) - 1);
+            }
+            const prevArt = prevNum && law.articles.find((a) => String(a.num) === prevNum);
+            if (prevArt) {
+              prevArtHtml =
+                '<div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed #cbd5e1;">' +
+                '<div style="font-size:0.78rem;font-weight:700;color:#475569;margin-bottom:4px;">【前条】' +
+                escapeHtml(prevArt.articleTitle + (prevArt.caption ? ' ' + prevArt.caption : '')) +
+                '</div>' +
+                '<p class="inline-law-drawer-body">' + highlightLawKeywords(prevArt.text, law.keywords) + '</p>' +
+                '</div>';
+            }
+          }
           parts.push(
             '<div class="inline-law-drawer">' +
             '<div class="inline-law-drawer-head">' +
@@ -260,6 +283,7 @@
             '<button type="button" class="icon-btn" data-close-inline-law="1">✕</button>' +
             '</div>' +
             '</div>' +
+            prevArtHtml +
             '<p class="inline-law-drawer-body">' + highlightLawKeywords(art.text, law.keywords) + '</p>' +
             '</div>'
           );

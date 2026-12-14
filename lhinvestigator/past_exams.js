@@ -825,7 +825,8 @@
     "tags": [
       "本試験過去問",
       "令和7年度"
-    ]
+    ],
+    "image": "./past_images/past-r7-q05.png"
   },
   {
     "id": "past-r7-q06",
@@ -2297,7 +2298,8 @@
     "tags": [
       "本試験過去問",
       "令和5年度"
-    ]
+    ],
+    "image": "./past_images/past-r5-q11.png"
   },
   {
     "id": "past-r5-q12",
@@ -2329,7 +2331,8 @@
     "tags": [
       "本試験過去問",
       "令和5年度"
-    ]
+    ],
+    "image": "./past_images/past-r5-q12.png"
   },
   {
     "id": "past-r5-q13",
@@ -2969,7 +2972,8 @@
     "tags": [
       "本試験過去問",
       "令和4年度"
-    ]
+    ],
+    "image": "./past_images/past-r4-q12.png"
   },
   {
     "id": "past-r4-q13",

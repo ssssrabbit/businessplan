@@ -386,22 +386,53 @@
 
   function remapExplanationNumbers(exp, oldToNew) {
     if (!exp) return exp;
+    function toHalf(ch) {
+      const code = ch.charCodeAt(0);
+      return code >= 0xFF11 && code <= 0xFF15 ? String.fromCharCode(code - 0xFEE0) : ch;
+    }
     let out = String(exp);
-    // 選択肢2・3 / 選択肢4 の番号をシャッフル後に合わせる
-    out = out.replace(/選択肢([1-5])(?:([・,、])([1-5]))?/g, function (_, a, sep, b) {
-      let res = '選択肢' + (oldToNew[Number(a)] || a);
-      if (sep && b) res += sep + (oldToNew[Number(b)] || b);
+
+    // 1. Remap and reorder contiguous line-start choice explanations (e.g. "1. 正しい。...")
+    const lines = out.split('\n');
+    const reordered = [];
+    let buf = [];
+    function flushBuf() {
+      if (buf.length === 0) return;
+      buf.sort((a, b) => a.newNum - b.newNum);
+      buf.forEach((item) => reordered.push(item.line));
+      buf = [];
+    }
+    for (let i = 0; i < lines.length; i++) {
+      const m = lines[i].match(/^\s*([1-5１-５])([\.．](?:\s+.*|$))/);
+      if (m) {
+        const oldNum = Number(toHalf(m[1]));
+        const newNum = oldToNew[oldNum] || oldNum;
+        buf.push({ newNum: newNum, line: newNum + m[2] });
+      } else {
+        flushBuf();
+        reordered.push(lines[i]);
+      }
+    }
+    flushBuf();
+    out = reordered.join('\n');
+
+    // 2. Remap inline choice references (both half-width and full-width digits)
+    out = out.replace(/(選択肢|肢)([1-5１-５])(?:([・,、])([1-5１-５]))?/g, function (_, p0, a, sep, b) {
+      let res = p0 + (oldToNew[Number(toHalf(a))] || toHalf(a));
+      if (sep && b) res += sep + (oldToNew[Number(toHalf(b))] || toHalf(b));
       return res;
     });
-    // 法務省公式正解：1 番 / 解答：4 / 正解は 2 番 等を合わせる
-    out = out.replace(/(法務省公式正解[：:]\s*)([1-5])(\s*番)/g, function (_, p1, n, p3) {
-      return p1 + (oldToNew[Number(n)] || n) + p3;
+    out = out.replace(/(法務省公式正解[：:]\s*)([1-5１-５])(\s*番)/g, function (_, p1, n, p3) {
+      return p1 + (oldToNew[Number(toHalf(n))] || toHalf(n)) + p3;
     });
-    out = out.replace(/(解答[：:]\s*)([1-5])/g, function (_, p1, n) {
-      return p1 + (oldToNew[Number(n)] || n);
+    out = out.replace(/((?:解答|正答)[：:は]\s*)([1-5１-５])/g, function (_, p1, n) {
+      return p1 + (oldToNew[Number(toHalf(n))] || toHalf(n));
     });
-    out = out.replace(/(正解は\s*)([1-5])(\s*番)/g, function (_, p1, n, p3) {
-      return p1 + (oldToNew[Number(n)] || n) + p3;
+    out = out.replace(/(正解は\s*)([1-5１-５])(\s*番)/g, function (_, p1, n, p3) {
+      return p1 + (oldToNew[Number(toHalf(n))] || toHalf(n)) + p3;
+    });
+    out = out.replace(/(組合せは[、,\s]*)([1-5１-５])([\.．]?\s*となる)/g, function (_, p1, n, p3) {
+      return p1 + (oldToNew[Number(toHalf(n))] || toHalf(n)) + p3;
     });
     return out;
   }
@@ -1291,6 +1322,7 @@
             (isExpanded
               ? '<div class="review-item-body">' +
                 '<p class="review-q-text">' + renderRichText(q.question, 'rev-' + q.id, true) + '</p>' +
+                (q.image ? '<div class="glossary-img-wrap"><img class="glossary-card-img" src="' + escapeHtml(q.image) + '" alt="問題図表" /></div>' : '') +
                 '<ul class="review-choices">' +
                 q.choices
                   .map((ch, cIdx) => {
@@ -1450,6 +1482,7 @@
       '</button></div></div>' +
       '<h2 class="quiz-title">' + escapeHtml(q.title) + '</h2>' +
       '<p class="quiz-question-text">' + renderRichText(q.question, 'stem-' + q.id, !isMock) + '</p>' +
+      (q.image ? '<div class="glossary-img-wrap"><img class="glossary-card-img" src="' + escapeHtml(q.image) + '" alt="問題図表" /></div>' : '') +
       renderOpenInlineDrawers('stem-' + q.id) +
       '<div class="choices-list">' + choicesHtml + '</div>' +
       renderOpenInlineDrawers('choices-' + q.id) +

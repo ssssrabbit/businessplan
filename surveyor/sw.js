@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sokuryoushi-pwa-v13';
+const CACHE_NAME = 'sokuryoushi-pwa-v14';
 const ASSETS = [
   './',
   './index.html',

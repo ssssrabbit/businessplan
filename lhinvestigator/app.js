@@ -192,7 +192,7 @@
     return spans;
   }
 
-  function renderRichText(text, keyPrefix, enableLinks) {
+  function renderRichTextSegment(text, keyPrefix, enableLinks) {
     if (!text) return '';
     if (!enableLinks) return escapeHtml(text);
 
@@ -259,6 +259,18 @@
       out += escapeHtml(str.slice(pos));
     }
     return out;
+  }
+
+  function renderRichText(text, keyPrefix, enableLinks) {
+    if (!text) return '';
+    const raw = String(text);
+    if (raw.indexOf('<math') === -1) {
+      return renderRichTextSegment(raw, keyPrefix, enableLinks);
+    }
+    return raw
+      .split(/(<math[\s\S]*?<\/math>)/gi)
+      .map((part) => (/^<math[\s>]/i.test(part) ? part : renderRichTextSegment(part, keyPrefix, enableLinks)))
+      .join('');
   }
 
   function renderOpenInlineDrawers(keyPrefix) {

@@ -61,6 +61,16 @@
     "diagramPrompt": ""
   },
   {
+    "id": "term_chousaiin",
+    "term": "筆界調査委員",
+    "aliases": [],
+    "count": 26,
+    "text": "筆界特定手続において、法務局長が任命する土地家屋調査士・弁護士・学識経験者などの専門家。現地調査や関係者の意見聴取を行い、筆界特定登記官に対して筆界に関する意見を提出する。",
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
+  },
+  {
     "id": "term_26",
     "term": "一棟の建物",
     "aliases": [],
@@ -371,6 +381,16 @@
     "image": "./svg/term_27.svg",
     "needsDiagram": true,
     "diagramPrompt": "Building floor plan highlighting one exclusive condominium unit inside a multi-unit building"
+  },
+  {
+    "id": "term_karitoki",
+    "term": "仮登記",
+    "aliases": [],
+    "count": 5,
+    "text": "本登記をするための要件が整っていない場合や、将来の請求権を保全するために行う登記。対抗力はないが、後に本登記をした際に仮登記の順位が確保される（順位保全効）。",
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
   },
   {
     "id": "term_75",

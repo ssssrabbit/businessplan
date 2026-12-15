@@ -1,6 +1,16 @@
 (function () {
   window.GLOSSARY_CARDS = [
   {
+    "id": "term_kijunten",
+    "term": "基準点",
+    "aliases": [],
+    "count": 149,
+    "text": "すべての測量の基礎となる位置（緯度・経度・標高）の基準を与える点。電子基準点・三角点・水準点・多角点などがあり、測量法に基づく永久標識が設置される。",
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
+  },
+  {
     "id": "term_24",
     "term": "公共測量",
     "aliases": [],
@@ -50,6 +60,21 @@
     "text": "基準点測量とは、公共測量において水準点や三角点などの基準点の位置・高さなどを観測して決定するための測量である。公共測量を実施する際に、既知の基準点から観測を行うために用いられる。",
     "image": "",
     "needsDiagram": false,
+    "diagramPrompt": ""
+  },
+  {
+    "id": "term_qzss",
+    "term": "準天頂衛星",
+    "aliases": [
+      "準天頂衛星システム",
+      "准天頂衛星",
+      "QZSS",
+      "みちびき"
+    ],
+    "count": 22,
+    "text": "日本のほぼ真上（天頂）付近に長時間滞在する8の字軌道をとる測位衛星システム（愛称：みちびき／QZSS）。ビルの谷間や山間部でもGPS等を補完し、センチメートル級測位補強サービス（CLAS）を提供する。",
+    "image": "./svg/term_qzss.svg",
+    "needsDiagram": true,
     "diagramPrompt": ""
   },
   {
@@ -204,6 +229,18 @@
     "aliases": [],
     "count": 8,
     "text": "国土地理院が作成・提供する、地形図やデジタル地図の基盤となる地理情報である。等高線、建物、道路などの地物や地形を電子データとして表現している。各種地図作成や空間情報処理の基礎資料として広く利用されている。",
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
+  },
+  {
+    "id": "term_chishin",
+    "term": "地心直交座標",
+    "aliases": [
+      "地心直交座標系"
+    ],
+    "count": 8,
+    "text": "地球の重心を原点とし、地球の自転軸（北極方向）をZ軸、グリニッジ子午線と赤道の交点をX軸、東経90度方向をY軸とする3次元直交座標系。GNSS測位や世界測地系の基礎となる。",
     "image": "",
     "needsDiagram": false,
     "diagramPrompt": ""
@@ -511,6 +548,18 @@
     "diagramPrompt": ""
   },
   {
+    "id": "term_sokuchiseika",
+    "term": "測地成果2024",
+    "aliases": [
+      "測地成果"
+    ],
+    "count": 3,
+    "text": "国土地理院が定める測量の基準となる座標・標高の成果体系。地殻変動の補正や衛星測位・ジオイド2024に基づく新たな標高体系への移行に伴い、令和7年（2025年）4月に標高成果が改定された。",
+    "image": "",
+    "needsDiagram": false,
+    "diagramPrompt": ""
+  },
+  {
     "id": "term_94",
     "term": "日本水準原点",
     "aliases": [],
@@ -650,6 +699,19 @@
     "text": "メタデータとは、地理空間情報や測量成果物などのデータ自体ではなく、そのデータの属性を記述するデータのことである。作成者や座標系、精度などが含まれ、データの検索や管理を容易にする。",
     "image": "",
     "needsDiagram": false,
+    "diagramPrompt": ""
+  },
+  {
+    "id": "term_sar",
+    "term": "干渉SAR",
+    "aliases": [
+      "SAR",
+      "合成開口レーダ"
+    ],
+    "count": 2,
+    "text": "人工衛星等に搭載した合成開口レーダ（SAR）で同一地域を異なる時期に観測し、マイクロ波の位相差から地震・火山活動・地盤沈下などによる数cm規模の地表面変動を面的に検出する技術。",
+    "image": "./svg/term_sar.svg",
+    "needsDiagram": true,
     "diagramPrompt": ""
   },
   {

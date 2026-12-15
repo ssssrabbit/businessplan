@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sokuryoushi-pwa-v15';
+const CACHE_NAME = 'sokuryoushi-pwa-v16';
 const ASSETS = [
   './',
   './index.html',
@@ -38,6 +38,8 @@ const ASSETS = [
   './svg/term_alb.svg',
   './svg/term_dem.svg',
   './svg/term_dsm.svg',
+  './svg/term_qzss.svg',
+  './svg/term_sar.svg',
   './svg/term_utm.svg',
 ];
 

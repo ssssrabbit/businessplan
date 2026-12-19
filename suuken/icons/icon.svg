@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect x="48" y="48" width="416" height="416" rx="84" fill="none" stroke="#3b82f6" stroke-opacity="0.35" stroke-width="8" />
+  <rect x="96" y="88" width="320" height="190" rx="36" fill="url(#accent)" />
+  <text x="256" y="218" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="136" fill="#ffffff">3級</text>
+  <path d="M 118 378 L 154 378 L 178 426 L 220 326 L 388 326" fill="none" stroke="#93c5fd" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="304" y="418" text-anchor="middle" font-family="serif" font-style="italic" font-weight="700" font-size="88" fill="#ffffff">x²</text>
+</svg>

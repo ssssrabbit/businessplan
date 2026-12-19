@@ -236,6 +236,47 @@ math {
   border-color: #94a3b8;
 }
 
+.btn-share {
+  background: #0f766e;
+  color: #fff;
+}
+
+.btn-share:hover {
+  background: #115e59;
+}
+
+.share-panel {
+  background: #f0fdfa;
+  border: 1px solid #5eead4;
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  font-size: 0.9rem;
+}
+
+.share-panel.hidden {
+  display: none;
+}
+
+.share-panel-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.share-url-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 6px 10px;
+  border: 1px solid #99f6e4;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 0.84rem;
+  color: var(--text);
+}
+
 .main-content {
   padding-top: 20px;
   padding-bottom: 48px;

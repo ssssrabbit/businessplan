@@ -50,6 +50,7 @@
           <button id="btn-timer-toggle" class="btn btn-sm btn-outline" type="button">開始</button>
         </div>
         <div class="progress-pill" id="progress-pill">解答: 0 / 30</div>
+        <button id="btn-share" class="btn btn-share" type="button" title="現在の解答状況をURLで共有">進行状況を共有</button>
         <button id="btn-new-exam" class="btn btn-outline" type="button">新しい問題を生成</button>
         <button id="btn-grade" class="btn btn-primary" type="button">採点する</button>
       </div>
@@ -57,6 +58,7 @@
   </div>
 
   <main class="container main-content">
+    <section id="share-panel" class="share-panel hidden" aria-live="polite"></section>
     <section id="result-panel" class="result-panel hidden" aria-live="polite"></section>
 
     <section class="exam-notice">
@@ -75,6 +77,7 @@
 
     <div class="bottom-actions">
       <button id="btn-grade-bottom" class="btn btn-primary btn-lg" type="button">採点して結果を見る</button>
+      <button id="btn-share-bottom" class="btn btn-share btn-lg" type="button">進行状況を共有</button>
       <button id="btn-new-exam-bottom" class="btn btn-outline btn-lg" type="button">別の問題をランダム生成</button>
     </div>
   </main>

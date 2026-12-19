@@ -1,4 +1,4 @@
-const CACHE_NAME = "suuken-3kyu-v1";
+const CACHE_NAME = "suuken-3kyu-v2";
 const ASSETS = [
   "./",
   "./index.html",

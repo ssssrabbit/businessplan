@@ -1,7 +1,25 @@
-// Shared math utilities for random problem generation
+// Shared math utilities for random problem generation (with deterministic seeded PRNG)
+
+let _rngState = Date.now() >>> 0;
+
+export function setRandomSeed(seed) {
+  _rngState = (Number(seed) >>> 0) || 1;
+}
+
+export function createRandomSeed() {
+  return Math.floor(100000 + Math.random() * 900000);
+}
+
+function nextRand() {
+  // mulberry32 PRNG
+  let t = (_rngState += 0x6d2b79f5);
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
 
 export function randInt(min, max) {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
+  return Math.floor(nextRand() * (max - min + 1)) + min;
 }
 
 export function randNonZero(min, max) {
@@ -11,13 +29,13 @@ export function randNonZero(min, max) {
 }
 
 export function pick(arr) {
-  return arr[Math.floor(Math.random() * arr.length)];
+  return arr[Math.floor(nextRand() * arr.length)];
 }
 
 export function shuffle(arr) {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(nextRand() * (i + 1));
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;

@@ -2,6 +2,7 @@ import { parsePreviewToMathML } from "./mathml.js";
 import { STAGE1_SECTIONS, generateStage1Exam } from "./generators/stage1.js";
 import { generateStage2Exam } from "./generators/stage2.js";
 import { gradeQuestion } from "./grader.js";
+import { setRandomSeed, createRandomSeed } from "./math_utils.js";
 
 const STAGE_META = {
   1: {
@@ -25,6 +26,7 @@ const STAGE_META = {
 };
 
 let currentStage = 1;
+let currentSeed = createRandomSeed();
 let currentQuestions = []; // flat list of question objects
 let currentSections = [];  // for stage 2 sections or stage 1 groups
 let userAnswers = {};      // { [qNum]: string }
@@ -37,9 +39,64 @@ let timerRunning = false;
 const examContainer = document.getElementById("exam-container");
 const examSpecsEl = document.getElementById("exam-specs");
 const progressPillEl = document.getElementById("progress-pill");
+const sharePanelEl = document.getElementById("share-panel");
 const resultPanelEl = document.getElementById("result-panel");
 const timerDisplayEl = document.getElementById("timer-display");
 const timerToggleBtn = document.getElementById("btn-timer-toggle");
+
+function encodeBase64Url(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function decodeBase64Url(b64) {
+  const pad = b64.length % 4 === 0 ? "" : "=".repeat(4 - (b64.length % 4));
+  const norm = b64.replace(/-/g, "+").replace(/_/g, "/") + pad;
+  const bin = atob(norm);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+function buildShareUrl() {
+  const compactAns = {};
+  for (const [k, v] of Object.entries(userAnswers)) {
+    if (String(v).trim() !== "") compactAns[k] = v;
+  }
+  const params = new URLSearchParams();
+  params.set("stage", String(currentStage));
+  params.set("seed", String(currentSeed));
+  params.set("rem", String(remainingSeconds));
+  if (isGraded) params.set("graded", "1");
+  if (Object.keys(compactAns).length > 0) {
+    params.set("ans", encodeBase64Url(JSON.stringify(compactAns)));
+  }
+  const base = `${window.location.origin}${window.location.pathname}`;
+  return `${base}?${params.toString()}`;
+}
+
+function readSharedStateFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const seedRaw = params.get("seed");
+  if (!seedRaw) return null;
+  const stage = params.get("stage") === "2" ? 2 : 1;
+  const seed = Number(seedRaw) || createRandomSeed();
+  const remParam = params.get("rem");
+  const rem = remParam !== null && !Number.isNaN(Number(remParam)) ? Number(remParam) : null;
+  const graded = params.get("graded") === "1";
+  let answers = {};
+  const ansParam = params.get("ans");
+  if (ansParam) {
+    try {
+      answers = JSON.parse(decodeBase64Url(ansParam)) || {};
+    } catch {
+      answers = {};
+    }
+  }
+  return { stage, seed, rem, graded, answers };
+}
 
 function formatTime(sec) {
   const m = Math.floor(sec / 60);
@@ -134,6 +191,12 @@ function buildQuestionCard(q) {
       input.type = inputType;
       input.name = `q-${q.num}`;
       input.value = ch.id;
+      const savedVal = userAnswers[q.num] || "";
+      if (inputType === "radio" && savedVal === ch.id) {
+        input.checked = true;
+      } else if (inputType === "checkbox" && savedVal.split(",").includes(ch.id)) {
+        input.checked = true;
+      }
       input.addEventListener("change", () => {
         if (inputType === "radio") {
           userAnswers[q.num] = ch.id;
@@ -195,6 +258,17 @@ function buildQuestionCard(q) {
 
     input.addEventListener("input", updateInput);
     row.appendChild(input);
+
+    if (userAnswers[q.num]) {
+      input.value = userAnswers[q.num];
+      const mml = parsePreviewToMathML(input.value);
+      if (mml) {
+        const lbl = document.createElement("span");
+        lbl.textContent = "プレビュー:";
+        preview.appendChild(lbl);
+        preview.appendChild(mml);
+      }
+    }
 
     // Quick math symbol buttons
     const symBar = document.createElement("div");
@@ -295,12 +369,20 @@ function renderExam() {
   updateProgress();
 }
 
-function generateNewExam(stage = currentStage) {
+function generateNewExam(stage = currentStage, options = {}) {
   currentStage = stage;
-  userAnswers = {};
+  currentSeed = options.seed || createRandomSeed();
+  userAnswers = options.answers ? { ...options.answers } : {};
   const meta = STAGE_META[currentStage];
   resetTimer(meta.minutes);
+  if (typeof options.rem === "number") {
+    remainingSeconds = Math.max(0, options.rem);
+    timerDisplayEl.textContent = formatTime(remainingSeconds);
+    if (remainingSeconds <= 300) timerDisplayEl.classList.add("warning");
+  }
+  sharePanelEl.classList.add("hidden");
 
+  setRandomSeed(currentSeed);
   if (currentStage === 1) {
     currentQuestions = generateStage1Exam();
     currentSections = [];
@@ -309,6 +391,87 @@ function generateNewExam(stage = currentStage) {
     currentQuestions = currentSections.flatMap((s) => s.questions);
   }
   renderExam();
+  if (!options.keepUrl && window.location.search) {
+    window.history.replaceState(null, "", window.location.pathname);
+  }
+}
+
+async function shareProgress() {
+  const url = buildShareUrl();
+  window.history.replaceState(null, "", url);
+
+  const meta = STAGE_META[currentStage];
+  const answered = currentQuestions.filter((q) => (userAnswers[q.num] || "").trim() !== "").length;
+  let summary = `【数学検定3級 想定問題】${meta.name}（問題ID: ${currentSeed}） 解答: ${answered}/${meta.total}問`;
+  if (isGraded) {
+    const correctCount = currentQuestions.filter((q) => gradeQuestion(q, userAnswers[q.num] || "")).length;
+    summary = `【数学検定3級 想定問題】${meta.name}（問題ID: ${currentSeed}） 結果: ${correctCount}/${meta.total}問正解`;
+  }
+
+  let copied = false;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(url);
+      copied = true;
+    } catch {
+      copied = false;
+    }
+  }
+
+  sharePanelEl.classList.remove("hidden");
+  sharePanelEl.innerHTML = "";
+
+  const msg = document.createElement("div");
+  msg.innerHTML = `<strong>${copied ? "共有URLをクリップボードにコピーしました！" : "共有URLを生成しました："}</strong> ${summary}`;
+  sharePanelEl.appendChild(msg);
+
+  const row = document.createElement("div");
+  row.className = "share-panel-row";
+
+  const urlInput = document.createElement("input");
+  urlInput.type = "text";
+  urlInput.readOnly = true;
+  urlInput.className = "share-url-input";
+  urlInput.value = url;
+  urlInput.addEventListener("click", () => urlInput.select());
+  row.appendChild(urlInput);
+
+  const copyBtn = document.createElement("button");
+  copyBtn.type = "button";
+  copyBtn.className = "btn btn-sm btn-outline";
+  copyBtn.textContent = "URLをコピー";
+  copyBtn.addEventListener("click", async () => {
+    urlInput.select();
+    try {
+      await navigator.clipboard.writeText(url);
+      copyBtn.textContent = "コピー済み";
+    } catch {
+      document.execCommand("copy");
+      copyBtn.textContent = "コピー済み";
+    }
+  });
+  row.appendChild(copyBtn);
+
+  if (navigator.share) {
+    const nativeBtn = document.createElement("button");
+    nativeBtn.type = "button";
+    nativeBtn.className = "btn btn-sm btn-share";
+    nativeBtn.textContent = "アプリで共有";
+    nativeBtn.addEventListener("click", () => {
+      navigator.share({ title: "数学検定3級 想定問題", text: summary, url }).catch(() => {});
+    });
+    row.appendChild(nativeBtn);
+  }
+
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "btn btn-sm btn-outline";
+  closeBtn.textContent = "閉じる";
+  closeBtn.addEventListener("click", () => sharePanelEl.classList.add("hidden"));
+  row.appendChild(closeBtn);
+
+  sharePanelEl.appendChild(row);
+  sharePanelEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 function gradeExam() {
@@ -401,11 +564,30 @@ document.getElementById("btn-new-exam-bottom").addEventListener("click", () => {
   generateNewExam(currentStage);
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
+document.getElementById("btn-share").addEventListener("click", shareProgress);
+document.getElementById("btn-share-bottom").addEventListener("click", shareProgress);
 document.getElementById("btn-grade").addEventListener("click", gradeExam);
 document.getElementById("btn-grade-bottom").addEventListener("click", gradeExam);
 
-// Initial load
-generateNewExam(1);
+// Initial load (restore shared state if present in URL)
+const shared = readSharedStateFromUrl();
+if (shared) {
+  if (shared.stage === 2) {
+    document.getElementById("tab-stage2").classList.add("active");
+    document.getElementById("tab-stage1").classList.remove("active");
+  }
+  generateNewExam(shared.stage, {
+    seed: shared.seed,
+    answers: shared.answers,
+    rem: shared.rem,
+    keepUrl: true
+  });
+  if (shared.graded) {
+    gradeExam();
+  }
+} else {
+  generateNewExam(1);
+}
 
 // Register Service Worker for PWA offline support
 if ("serviceWorker" in navigator) {

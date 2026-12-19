@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数学検定3級 想定問題演習サイト（MathML対応）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">3級</span>
+        <div>
+          <h1>実用数学技能検定 3級 想定問題</h1>
+          <p class="subtitle">中学校3年程度 ／ ランダム問題生成 ／ ネイティブ MathML 表示</p>
+        </div>
+      </div>
+      <nav class="stage-tabs" aria-label="検定区分">
+        <button id="tab-stage1" class="tab-btn active" data-stage="1">
+          1次：計算技能検定
+          <span class="tab-meta">30問 / 50分</span>
+        </button>
+        <button id="tab-stage2" class="tab-btn" data-stage="2">
+          2次：数理技能検定
+          <span class="tab-meta">20問 / 60分</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="control-bar">
+    <div class="container control-inner">
+      <div class="exam-specs" id="exam-specs"></div>
+      <div class="controls-right">
+        <div class="timer-box" title="検定時間タイマー">
+          <span class="timer-label">残り時間</span>
+          <span id="timer-display" class="timer-value">50:00</span>
+          <button id="btn-timer-toggle" class="btn btn-sm btn-outline" type="button">開始</button>
+        </div>
+        <div class="progress-pill" id="progress-pill">解答: 0 / 30</div>
+        <button id="btn-new-exam" class="btn btn-outline" type="button">新しい問題を生成</button>
+        <button id="btn-grade" class="btn btn-primary" type="button">採点する</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container main-content">
+    <section id="result-panel" class="result-panel hidden" aria-live="polite"></section>
+
+    <section class="exam-notice">
+      <details>
+        <summary>検定上の注意・入力方法（クリックで開閉）</summary>
+        <ul>
+          <li>出題数・検定時間・合格基準・出題範囲は公益財団法人日本数学検定協会「数学検定3級（中学校3年程度）」に準拠しています。</li>
+          <li>分数が答えになるときは、約分してもっとも簡単な分数（例: <code>-5/2</code>）で入力してください。</li>
+          <li>根号が含まれるときは、根号の中の数はもっとも小さい整数（例: <code>4√5</code>、<code>±4√2</code>）にしてください。</li>
+          <li>累乗は <code>x^2</code>、不等号は <code>&lt;=</code>（または <code>≦</code>）のように入力できます。入力欄の下にリアルタイムで MathML プレビューが表示されます。</li>
+        </ul>
+      </details>
+    </section>
+
+    <div id="exam-container" class="exam-container"></div>
+
+    <div class="bottom-actions">
+      <button id="btn-grade-bottom" class="btn btn-primary btn-lg" type="button">採点して結果を見る</button>
+      <button id="btn-new-exam-bottom" class="btn btn-outline btn-lg" type="button">別の問題をランダム生成</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        参考：<a href="https://www.su-gaku.net/suken/support/past_questions/" target="_blank" rel="noopener noreferrer">日本数学検定協会 検定過去問題</a> /
+        <a href="https://www.su-gaku.net/suken/examination/summary/3q/" target="_blank" rel="noopener noreferrer">数学検定3級の概要</a>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
